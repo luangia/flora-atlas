@@ -128,6 +128,11 @@ By the end of the MVP you should be able to explain, and implement without help:
 
 *Added after each stage is completed.*
 
+### Stage 1 — Scaffold (details in [learning/stage-01-scaffold.md](learning/stage-01-scaffold.md) §11)
+- The official PostGIS image is amd64-only; `imresamu/postgis` gives native arm64 builds.
+- Python (shapely, GEOS 3.14) and PostGIS (GEOS 3.11) run different GEOS versions, so pick one place for geometry repair.
+- Reproducibility was proven by running the quick-start in a fresh copy, not assumed.
+
 ### Stage 0 — Initialization
 - The tension between *natural* geography and the partly political WGSRPD recording units is the central design problem of the project; it's handled by layering (record in WGSRPD, express in ecoregions) rather than by pretending the units are natural.
 - Considering a Pacific Northwest endemic exposed a scale problem: a WGSRPD "botanical country" can be an entire US state, so for narrow endemics the recording unit is context, not range (ADR-013, deferred when the original species was kept).

@@ -1,0 +1,33 @@
+[project]
+name = "flora-pipeline"
+version = "0.1.0"
+description = "Flora Atlas data pipeline: ingest, spatial analysis and export"
+readme = "README.md"
+authors = [
+    { name = "Luan Pham", email = "35203166+luangia@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.0",
+    "psycopg[binary]>=3.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+# Flora Atlas — local services (build time only; nothing here is deployed).
+# PostGIS is the analytical engine of the data pipeline (ADR-001, ADR-006).
+
+services:
+  db:
+    # Multi-arch (arm64 + amd64) build of the official PostGIS Dockerfiles.
+    # The official postgis/postgis image is amd64-only and would run under
+    # emulation on Apple Silicon. Pinned: PostgreSQL 17 + PostGIS 3.5.
+    image: imresamu/postgis:17-3.5
+    container_name: flora-atlas-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-flora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flora_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-flora_atlas}
+    ports:
+      # host:container — 5433 on the Mac avoids clashing with any other Postgres.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # persists across restarts
+      - ./db/init:/docker-entrypoint-initdb.d:ro  # runs only on an empty volume
+    healthcheck:
+      # Containers "start" before Postgres accepts connections; this tells
+      # `docker compose up --wait` when the database is actually ready.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

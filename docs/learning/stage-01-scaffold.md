@@ -1,6 +1,6 @@
 # Stage 1 — Project Scaffold & Reproducible Environment
 
-Status: **Prepared, awaiting approval** · Prepared 2026-12-12
+Status: **Complete** · Prepared and implemented 2026-12-12
 Plan reference: [PROJECT_PLAN.md → Stage 1](../PROJECT_PLAN.md#stage-1--project-scaffold--reproducible-environment)
 
 ---
@@ -281,4 +281,9 @@ flora-atlas/
 
 ## 11. Lessons learned
 
-*(Filled in after implementation.)*
+- **Mounting `db/init/` replaces the image's own init scripts.** The image would otherwise have enabled `postgis_topology` and `postgis_tiger_geocoder` too. Now `001_extensions.sql` is the single, explicit list of extensions we use.
+- **Two GEOS versions.** shapely bundles GEOS 3.14.1, while PostGIS uses GEOS 3.11.1. Python and SQL use the same engine but at different versions, so edge cases (validity repair, slivers) can differ. In Stage 2, decide on *one* place to repair geometries (PostGIS) and test against it.
+- **Astro scaffolding into a non-empty folder** silently creates a randomly named folder instead. Scaffold first, then add files like `.nvmrc`.
+- **Astro 7's dev server goes to the background** when it isn't attached to a terminal. Stop it with `astro dev stop`, not `kill`. In a normal terminal, `make web-dev` runs in the foreground as usual.
+- **Dev HTML differs from build HTML:** dev mode adds `data-astro-source-*` attributes to tags. Test against `pnpm build` output, not dev output.
+- **`-include .env` is read when make starts.** On a fresh clone, the first `make setup` creates `.env`, but that same run doesn't see its values. Later commands do, which is why the quick-start is three separate commands.

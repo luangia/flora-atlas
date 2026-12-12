@@ -2,7 +2,7 @@
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-Status: **Stage 0 — Initialization (planning only)**
+Status: **Stage 1 complete (2026-12-12)** · next: Stage 2, reference geography
 Last updated: 2026-12-11
 
 Related documents:
@@ -113,7 +113,7 @@ Ordering principle: build the **data foundation first**, reach a **visible verti
 
 ---
 
-### Stage 1 — Project scaffold & reproducible environment
+### Stage 1 — Project scaffold & reproducible environment ✅ *Complete 2026-12-12*
 - **Objective:** A repository anyone can clone and run with three commands.
 - **Deliverables:** `git init`; monorepo layout (`pipeline/`, `db/`, `web/`, `data/`, `docs/`); `docker-compose.yml` with PostGIS; `uv` Python project with GeoPandas/Shapely/pyogrio; empty Astro + TypeScript app; `.gitignore` for raw data; `Makefile` (or `justfile`) with `make db-up`, `make pipeline`, `make web`; README quick-start.
 - **Concepts:** containers for stateful services, reproducible Python envs, why raw data is not committed, what PostGIS adds to PostgreSQL.
