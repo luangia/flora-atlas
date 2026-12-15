@@ -15,8 +15,12 @@
     "types": "json2ts -i src/generated/contract.schema.json -o src/generated/contract.d.ts"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.5.1",
     "maplibre-gl": "^6.22.0",
+    "minisearch": "^7.2.0",
     "pmtiles": "^4.5.0"
   },
   "devDependencies": {

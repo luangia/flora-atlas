@@ -1,7 +1,18 @@
 ---
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
 import '../styles.css';
+import { cssVariables } from '../lib/tokens';
 
-const { title } = Astro.props;
+interface Props {
+	title: string;
+	description: string;
+	/** The home page has its own, larger search. */
+	search?: boolean;
+}
+const { title, description, search = true } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -10,9 +21,23 @@ const base = import.meta.env.BASE_URL;
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
 		<title>{title}</title>
+		<style is:inline set:html={cssVariables()}></style>
 	</head>
 	<body>
-		<main><slot /></main>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="masthead">
+			<a class="brand" href={base}>Flora Atlas</a>
+			{search && (
+				<form action={base} role="search">
+					<input type="search" name="q" aria-label="Search plants" placeholder="Search plants" />
+				</form>
+			)}
+		</header>
+		<main id="content"><slot /></main>
+		<footer>
+			<p>Every plant has a place. Every plant has a story. Not every story is fully documented.</p>
+		</footer>
 	</body>
 </html>

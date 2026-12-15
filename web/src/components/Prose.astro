@@ -1,0 +1,9 @@
+---
+// Text from the research files, where *asterisks* set scientific names in italics.
+interface Props {
+	text: string;
+}
+const parts = Astro.props.text.split('*');
+---
+
+{parts.map((part, i) => (i % 2 ? <i>{part}</i> : part))}

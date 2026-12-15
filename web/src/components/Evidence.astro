@@ -1,6 +1,8 @@
 ---
 // How well a statement is supported, how it was worked out, and by whom.
+// Each class has its own word and shape, so it never depends on colour alone.
 import type { Region, Source, Statement } from '../generated/contract';
+import Prose from './Prose.astro';
 
 interface Props {
 	item: Statement | Region;
@@ -8,19 +10,20 @@ interface Props {
 }
 const { item, sources } = Astro.props;
 const number = (key: string) => sources.findIndex((s) => s.key === key) + 1;
+const label = { documented: 'Documented', inferred: 'Inferred', uncertain: 'Uncertain' }[item.evidence];
 ---
 
-<span class="evidence">
-	{item.evidence}
+<div class="evidence">
+	<span class={`mark ${item.evidence}`}>{label}</span>
 	{item.citations.map((c) => (
-		<a href={`#source-${c.source}`} title={c.locator ?? undefined}>
+		<a href={`#source-${c.source}`} title={c.locator ?? undefined} aria-label={`Source ${number(c.source)}${c.stance === 'contradicts' ? ', which disagrees' : ''}`}>
 			[{number(c.source)}{c.stance === 'contradicts' && ', disagrees'}]
 		</a>
 	))}
-</span>
-{item.method && (
-	<details class="quiet">
-		<summary>How this was worked out</summary>
-		{item.method}
-	</details>
-)}
+	{item.method && (
+		<details>
+			<summary>How this was worked out</summary>
+			<p><Prose text={item.method} /></p>
+		</details>
+	)}
+</div>

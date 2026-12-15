@@ -5,8 +5,8 @@ names:
 claims:
   - topic: evolution
     statement: >-
-      Arabica coffee arose when two other coffee species, Coffea canephora (robusta) and Coffea
-      eugenioides, hybridized. It carries the full chromosome sets of both.
+      Arabica coffee arose when two other coffee species, *Coffea canephora* (robusta) and
+      *Coffea eugenioides*, hybridized. It carries the full chromosome sets of both.
     evidence: documented
     verified_on: 2026-12-14
     citations: [{source: salojarvi-2024, locator: Abstract and Introduction}]
@@ -29,6 +29,54 @@ claims:
     citations:
       - {source: salojarvi-2024, locator: Results}
       - {source: hylander-2024, locator: Introduction, stance: contradicts}
+
+  - topic: habitat
+    statement: >-
+      In the wild it is a shrub of the forest understory, growing in the shade of taller trees in
+      moist mountain rainforest.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: aerts-2013, locator: Materials and methods}]
+
+  - topic: adaptation
+    statement: >-
+      It copes well with shade. In an experiment, its leaves changed size and colour when shaded,
+      and photosynthesis worked best in light to moderate shade (25–40%).
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: yu-2026, locator: Abstract}]
+
+  - topic: pollination
+    statement: Insects do most of the pollinating, but a plant can also fertilize itself.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: aerts-2013, locator: Materials and methods}]
+
+  - topic: pollination
+    statement: >-
+      In south-western Ethiopia the native honeybee was the main visitor to coffee flowers at all
+      19 sites studied. These were shaded coffee sites, where people also keep beehives.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: samnegard-2014, locator: Abstract}]
+
+  - topic: seed_dispersal
+    statement: Birds, bats, monkeys, rodents and people spread its seeds.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: aerts-2013, locator: Materials and methods}]
+
+  - topic: conservation
+    statement: >-
+      Whether wild coffee counts as threatened depends on climate change. With climate projections
+      included, researchers who applied the IUCN criteria rated it Endangered; without them, Least
+      Concern. Its numbers could fall by half or more by 2088.
+    evidence: inferred
+    method: >-
+      Computer models of future climate, applied to the IUCN Red List criteria by the study's
+      authors. This is their published assessment, not a check of the current Red List entry.
+    verified_on: 2026-12-15
+    citations: [{source: moat-2019, locator: Abstract}]
 
 ecoregions:
   - name: Ethiopian montane forests
@@ -55,3 +103,16 @@ ecoregions:
     citations:
       - {source: davis-2012, locator: Introduction and Methods}
       - {source: hylander-2024, locator: Introduction}
+
+illustrations:
+  - description: >-
+      Botanical plate of a coffee branch with glossy leaves, white flowers and green fruits, and
+      details of the flower, fruit and seed
+    kind: plate
+    image_url: https://commons.wikimedia.org/wiki/File:Coffea_arabica_-K%C3%B6hler-original.jpg
+    creator: Franz Eugen Köhler (publisher)
+    work_title: Köhler's Medizinal-Pflanzen
+    year: 1887
+    license: Public domain
+    taxon_checked_on: 2026-12-15  # the plate is lettered "Coffea arabica L."
+    source: commons-coffea-plate

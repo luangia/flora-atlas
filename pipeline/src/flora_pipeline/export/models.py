@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-FORMAT = 1
+FORMAT = 2
 
 Evidence = Literal["documented", "inferred", "uncertain"]
 # West, south, east, north. East may pass 180.
@@ -59,6 +59,30 @@ class Region(Model):
     citations: list[Citation]
 
 
+class Illustration(Model):
+    """Shown only after someone checked that it is the right plant."""
+
+    description: str
+    kind: Literal["plate", "herbarium_specimen", "photo"]
+    creator: str | None
+    work_title: str | None
+    year: int | None
+    license: str
+    license_url: str | None
+    source: str  # a Source key
+
+
+class Gap(Model):
+    """A topic the atlas says nothing about, and why."""
+
+    topic: str
+    topic_label: str
+    # nothing_found: searched, without result. not_researched: nobody has looked yet.
+    state: Literal["nothing_found", "in_review", "not_researched"]
+    sources_searched: list[str]
+    note: str | None
+
+
 class RecordedUnit(Model):
     code: str
     name: str
@@ -71,13 +95,14 @@ class CommonName(Model):
 
 
 class Plant(Model):
-    format: Literal[1] = FORMAT
+    format: Literal[2] = FORMAT
     slug: str
     name: str
     authorship: str | None
     family: str
     common_names: list[CommonName]
     synonyms: list[str]
+    illustration: Illustration | None
     # narrowed: research names its regions. single or broad: only the recorded area is known.
     precision: Literal["narrowed", "single", "broad", "unknown"]
     regions: list[Region]
@@ -85,6 +110,7 @@ class Plant(Model):
     recorded_area_km2: int
     bounds: Bounds  # what the map shows first
     statements: list[Statement]
+    gaps: list[Gap]
     sources: list[Source]
 
 
@@ -92,13 +118,14 @@ class PlantSummary(Model):
     slug: str
     name: str
     common_name: str | None
+    other_names: list[str]  # synonyms and further common names, for search
     family: str
 
 
 class Atlas(Model):
     """Everything shared by all plants."""
 
-    format: Literal[1] = FORMAT
+    format: Literal[2] = FORMAT
     plants: list[PlantSummary]
     map_sources: list[Source]  # every dataset drawn on the map
 

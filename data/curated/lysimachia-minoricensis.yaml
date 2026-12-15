@@ -45,3 +45,57 @@ claims:
       - {source: wgsrpd_l3, locator: Unit BAL}
       - {source: wcvp, locator: plant_name_id 2492948}
       - {source: galicia-herbada-red-book, locator: Distribución y hábitat}
+
+  - topic: adaptation
+    statement: >-
+      Its leaves smell strongly, and that may protect it from grazing animals. Cattle avoided the
+      plants that were returned to Menorca.
+    evidence: uncertain
+    verified_on: 2026-12-15
+    citations: [{source: iucn-mpsg-lysimachia, locator: Species page}]
+
+  - topic: pollination
+    statement: >-
+      It doesn't need pollinators: plants set seed on their own, about 1,100 seeds each on average.
+    value: {mean_seeds_per_plant: 1100}
+    evidence: documented
+    verified_on: 2026-12-15
+    citations:
+      - {source: rossello-mayol-2002, locator: Abstract}
+      - {source: galicia-herbada-red-book, locator: Biología y demografía}
+
+  - topic: conservation
+    statement: >-
+      Nobody knows for certain why it died out. Poor fertility is an unlikely cause, because the
+      plants make many seeds and most of them sprout.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations:
+      - {source: rossello-mayol-2002, locator: Abstract}
+      - {source: galicia-herbada-red-book, locator: Causas de extinción}
+
+illustrations:
+  - description: >-
+      Photograph of a leafy Lysimachia minoricensis, its green leaves marked with pale veins, in a
+      botanical garden in Poznań, Poland
+    kind: photo
+    image_url: https://commons.wikimedia.org/wiki/File:Lysimachia_minoricensis_kz03.jpg
+    creator: Krzysztof Ziarnek, Kenraiz
+    year: 2021
+    license: CC BY-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    taxon_checked_on: 2026-12-15  # the pale veins match the red book's description
+    source: commons-lysimachia-photo
+
+coverage:
+  - topic: seed_dispersal
+    outcome: nothing_found
+    reviewed_on: 2026-12-15
+    sources_searched:
+      - Spain's red book of threatened plants
+      - Spanish environment ministry species sheet
+      - IUCN Mediterranean Plant Specialist Group
+      - Rosselló & Mayol 2002 (abstract)
+    note: >-
+      Its capsules split open and hold many seeds of about 1 mm, but none of these sources says
+      how the seeds travelled.

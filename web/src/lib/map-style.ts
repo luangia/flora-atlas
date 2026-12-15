@@ -1,5 +1,6 @@
 // The map's look, as data. Every plant shares the same tiles; only the filters differ.
 import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
+import { colors, opacity } from './tokens.ts';
 
 export interface MapPlant {
 	slug: string;
@@ -29,53 +30,53 @@ export function mapStyle(p: MapPlant, base: string): StyleSpecification {
 	const regions = (ids: number[]) => ['in', ['get', 'eco_id'], ['literal', ids]] as any;
 
 	const layers: LayerSpecification[] = [
-		{ id: 'sea', type: 'background', paint: { 'background-color': '#dfe5e1' } },
-		{ ...tiles('land', 'land'), type: 'fill', paint: { 'fill-color': '#f4eddc' } },
+		{ id: 'sea', type: 'background', paint: { 'background-color': colors.water } },
+		{ ...tiles('land', 'land'), type: 'fill', paint: { 'fill-color': colors.land } },
 		{
 			id: 'range-fill',
 			type: 'fill',
 			source: 'range',
 			layout: shown(context),
-			paint: { 'fill-color': '#a9623f', 'fill-opacity': 0.22 },
+			paint: { 'fill-color': colors.terracotta, 'fill-opacity': opacity.recorded },
 		},
 		{
 			...tiles('regions-supported', 'ecoregions'),
 			type: 'fill',
 			filter: regions(p.supported),
-			paint: { 'fill-color': '#4f6f52', 'fill-opacity': 0.65 },
+			paint: { 'fill-color': colors.forest, 'fill-opacity': opacity.supported },
 		},
 		{
 			...tiles('regions-uncertain', 'ecoregions'),
 			type: 'fill',
 			filter: regions(p.uncertain),
-			paint: { 'fill-color': '#4f6f52', 'fill-opacity': 0.25 },
+			paint: { 'fill-color': colors.forest, 'fill-opacity': opacity.uncertain },
 		},
 		{
 			...tiles('regions-line', 'ecoregions'),
 			type: 'line',
 			filter: regions([...p.supported, ...p.uncertain]),
-			paint: { 'line-color': '#3b5540', 'line-width': 0.8 },
+			paint: { 'line-color': colors.forest, 'line-width': 0.8 },
 		},
-		{ ...tiles('lakes', 'lakes'), type: 'fill', paint: { 'fill-color': '#dfe5e1' } },
+		{ ...tiles('lakes', 'lakes'), type: 'fill', paint: { 'fill-color': colors.water } },
 		{
 			...tiles('rivers', 'rivers'),
 			type: 'line',
 			paint: {
-				'line-color': '#a9bdbb',
+				'line-color': colors['water-line'],
 				'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.2, 6, 1],
 			},
 		},
 		{
 			...tiles('coast', 'land'),
 			type: 'line',
-			paint: { 'line-color': '#8d8672', 'line-width': 0.6 },
+			paint: { 'line-color': colors.rule, 'line-width': 0.6 },
 		},
 		{
 			id: 'range-line',
 			type: 'line',
 			source: 'range',
 			layout: shown(context),
-			paint: { 'line-color': '#a9623f', 'line-width': 0.8, 'line-opacity': 0.6 },
+			paint: { 'line-color': colors.terracotta, 'line-width': 0.8, 'line-opacity': 0.6 },
 		},
 		// Borders are the last and faintest layer: only there to say where this is today.
 		{
@@ -83,14 +84,14 @@ export function mapStyle(p: MapPlant, base: string): StyleSpecification {
 			type: 'line',
 			filter: ['==', ['get', 'featurecla'], SETTLED],
 			layout: shown(context),
-			paint: { 'line-color': '#6b6459', 'line-width': 0.8, 'line-opacity': 0.6, 'line-dasharray': [4, 3] },
+			paint: { 'line-color': colors['ink-soft'], 'line-width': 0.8, 'line-opacity': 0.6, 'line-dasharray': [4, 3] },
 		},
 		{
 			...tiles('borders-disputed', 'borders'),
 			type: 'line',
 			filter: ['!', ['in', ['get', 'featurecla'], ['literal', [SETTLED, ...NOT_BORDERS]]]] as any,
 			layout: shown(context),
-			paint: { 'line-color': '#6b6459', 'line-width': 0.8, 'line-opacity': 0.6, 'line-dasharray': [1, 3] },
+			paint: { 'line-color': colors['ink-soft'], 'line-width': 0.8, 'line-opacity': 0.6, 'line-dasharray': [1, 3] },
 		},
 	];
 

@@ -595,7 +595,13 @@
     },
     "Illustration": {
       "additionalProperties": false,
+      "description": "The picture itself is kept as web/src/assets/illustrations/<slug>.jpg.",
       "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
         "kind": {
           "enum": [
             "plate",
@@ -653,6 +659,19 @@
           "title": "License",
           "type": "string"
         },
+        "license_url": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License Url"
+        },
         "taxon_checked_on": {
           "anyOf": [
             {
@@ -673,6 +692,7 @@
         }
       },
       "required": [
+        "description",
         "kind",
         "image_url",
         "license",

@@ -5,10 +5,11 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export type Format = 1;
+export type Format = 2;
 export type Slug = string;
 export type Name = string;
 export type CommonName = string | null;
+export type OtherNames = string[];
 export type Family = string;
 export type Plants = PlantSummary[];
 export type Key = string;
@@ -18,7 +19,7 @@ export type Url = string | null;
 export type License = string | null;
 export type LicenseUrl = string | null;
 export type MapSources = Source[];
-export type Format1 = 1;
+export type Format1 = 2;
 export type Slug1 = string;
 export type Name1 = string;
 export type Authorship = string | null;
@@ -27,6 +28,14 @@ export type Name2 = string;
 export type Language = string;
 export type CommonNames = CommonName1[];
 export type Synonyms = string[];
+export type Description = string;
+export type Kind = "plate" | "herbarium_specimen" | "photo";
+export type Creator = string | null;
+export type WorkTitle = string | null;
+export type Year = number | null;
+export type License1 = string;
+export type LicenseUrl1 = string | null;
+export type Source1 = string;
 export type Precision = "narrowed" | "single" | "broad" | "unknown";
 export type EcoId = number;
 export type Name3 = string;
@@ -34,7 +43,7 @@ export type Biome = string | null;
 export type Note = string | null;
 export type Evidence = "documented" | "inferred" | "uncertain";
 export type Method = string | null;
-export type Source1 = string;
+export type Source2 = string;
 export type Locator = string | null;
 export type Stance = "supports" | "contradicts";
 export type Citations = Citation1[];
@@ -56,6 +65,12 @@ export type Evidence1 = "documented" | "inferred" | "uncertain";
 export type Method1 = string | null;
 export type Citations1 = Citation1[];
 export type Statements = Statement[];
+export type Topic1 = string;
+export type TopicLabel1 = string;
+export type State = "nothing_found" | "in_review" | "not_researched";
+export type SourcesSearched = string[];
+export type Note1 = string | null;
+export type Gaps = Gap[];
 export type Sources = Source[];
 
 /**
@@ -77,6 +92,7 @@ export interface PlantSummary {
   slug: Slug;
   name: Name;
   common_name: CommonName;
+  other_names: OtherNames;
   family: Family;
 }
 export interface Source {
@@ -95,17 +111,32 @@ export interface Plant {
   family: Family1;
   common_names: CommonNames;
   synonyms: Synonyms;
+  illustration: Illustration | null;
   precision: Precision;
   regions: Regions;
   recorded_units: RecordedUnits;
   recorded_area_km2: RecordedAreaKm2;
   bounds: Bounds;
   statements: Statements;
+  gaps: Gaps;
   sources: Sources;
 }
 export interface CommonName1 {
   name: Name2;
   language: Language;
+}
+/**
+ * Shown only after someone checked that it is the right plant.
+ */
+export interface Illustration {
+  description: Description;
+  kind: Kind;
+  creator: Creator;
+  work_title: WorkTitle;
+  year: Year;
+  license: License1;
+  license_url: LicenseUrl1;
+  source: Source1;
 }
 /**
  * An ecoregion that research says the plant grows in.
@@ -120,7 +151,7 @@ export interface Region {
   citations: Citations;
 }
 export interface Citation1 {
-  source: Source1;
+  source: Source2;
   locator: Locator;
   stance: Stance;
 }
@@ -139,4 +170,14 @@ export interface Statement {
   evidence: Evidence1;
   method: Method1;
   citations: Citations1;
+}
+/**
+ * A topic the atlas says nothing about, and why.
+ */
+export interface Gap {
+  topic: Topic1;
+  topic_label: TopicLabel1;
+  state: State;
+  sources_searched: SourcesSearched;
+  note: Note1;
 }

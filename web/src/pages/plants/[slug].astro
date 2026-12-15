@@ -1,5 +1,9 @@
 ---
 import Evidence from '../../components/Evidence.astro';
+import Gaps from '../../components/Gaps.astro';
+import Illustration from '../../components/Illustration.astro';
+import Prose from '../../components/Prose.astro';
+import SpecimenLabel from '../../components/SpecimenLabel.astro';
 import Page from '../../layouts/Page.astro';
 import type { MapPlant } from '../../lib/map-style';
 import { allSources, atlas, plant } from '../../lib/plants';
@@ -19,15 +23,26 @@ const onMap: MapPlant = {
 const researched = p.regions.length > 0;
 const extinct = p.recorded_units.length > 0 && p.recorded_units.every((u) => u.extinct);
 const topics = [...new Set(p.statements.map((s) => s.topic_label))];
+const common = p.common_names.find((n) => n.language === 'en')?.name;
 const area = p.recorded_area_km2.toLocaleString('en');
 ---
 
-<Page title={`${p.name} · Flora Atlas`}>
-	<a href={import.meta.env.BASE_URL}>Flora Atlas</a>
-	<h1><i>{p.name}</i> <small class="quiet">{p.authorship}</small></h1>
-	<p class="quiet">{[...p.common_names.map((n) => n.name), p.family].join(' · ')}</p>
+<Page
+	title={`${p.name} · Flora Atlas`}
+	description={`${p.name} (${p.family}): where it grows in nature, how well that is known, and what isn't known yet.`}
+>
+	<div class="opening">
+		<div>
+			<h1><i>{p.name}</i></h1>
+			{common && <p class="common">{common}</p>}
+			{extinct && <p class="status">Recorded as extinct across its native area</p>}
+			<SpecimenLabel plant={p} extinct={extinct} common={common} />
+		</div>
+		<Illustration plant={p} number={sources.findIndex((s) => s.key === p.illustration?.source) + 1} />
+	</div>
 
-	<figure>
+	<h2>Where it belongs</h2>
+	<figure class="map">
 		<div id="map" data-plant={JSON.stringify(onMap)} role="region" aria-label={`Map of ${p.name}`}></div>
 		<p class="map-failed">The map can't be drawn in this browser. Everything it shows is described below.</p>
 		<div class="legend">
@@ -48,12 +63,13 @@ const area = p.recorded_area_km2.toLocaleString('en');
 
 	{researched && (
 		<section>
-			<h2>Natural regions</h2>
+			<h3>Natural regions</h3>
 			<ul class="facts">
 				{p.regions.map((r) => (
 					<li>
 						<b>{r.name}</b>{r.biome && <span class="quiet"> · {r.biome}</span>}<br />
-						{r.note} <Evidence item={r} sources={sources} />
+						{r.note && <Prose text={r.note} />}
+						<Evidence item={r} sources={sources} />
 					</li>
 				))}
 			</ul>
@@ -61,9 +77,9 @@ const area = p.recorded_area_km2.toLocaleString('en');
 	)}
 
 	<section>
-		<h2>Recorded area</h2>
+		<h3>Recorded area</h3>
 		<p>
-			Kew's checklist records it as native {extinct && 'but now extinct '}in these botanical recording units:
+			Kew's checklist records it as native {extinct && 'but now extinct '}in these botanical recording units:{' '}
 			{p.recorded_units.map((u) => u.name).join(', ')} ({area} km² in all). Units follow a botanical standard, and
 			often a country's outline. A record means "somewhere in here", not "everywhere".
 		</p>
@@ -74,20 +90,34 @@ const area = p.recorded_area_km2.toLocaleString('en');
 			<h2>{topic}</h2>
 			<ul class="facts">
 				{p.statements.filter((s) => s.topic_label === topic).map((s) => (
-					<li>{s.statement} <Evidence item={s} sources={sources} /></li>
+					<li><Prose text={s.statement} /><Evidence item={s} sources={sources} /></li>
 				))}
 			</ul>
 		</section>
 	))}
+
+	<Gaps gaps={p.gaps} />
+
+	<section class="key">
+		<h2>How to read the evidence</h2>
+		<dl>
+			<div><dt class="mark documented">Documented</dt><dd>A source says so directly.</dd></div>
+			<div><dt class="mark inferred">Inferred</dt><dd>Worked out from evidence. The method is given.</dd></div>
+			<div><dt class="mark uncertain">Uncertain</dt><dd>Sources disagree, or the evidence is thin.</dd></div>
+		</dl>
+		<p class="quiet">
+			AI read the cited sources and wrote these statements. No person has independently reviewed them yet.
+		</p>
+	</section>
 
 	<section id="sources">
 		<h2>Sources</h2>
 		<ol class="sources">
 			{sources.map((s) => (
 				<li id={`source-${s.key}`}>
-					{s.title}. <span class="quiet">{s.citation}</span>
-					{s.url && <a href={s.url}>Open</a>}
-					{s.license && <>· {s.license_url ? <a href={s.license_url}>{s.license}</a> : s.license}</>}
+					{!s.citation.includes(s.title) && `${s.title}. `}{s.citation}{' '}
+					{s.url && <a href={s.url} aria-label={`Open ${s.title}`}>Open</a>}
+					{s.license && <>{' · '}{s.license_url ? <a href={s.license_url}>{s.license}</a> : s.license}</>}
 				</li>
 			))}
 		</ol>

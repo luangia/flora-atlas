@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 6 complete. Three plants have pages with a map of their natural regions. Next: the design and full profile pages.
+**Status:** Stage 9 complete. Three plants have illustrated profiles with a map, sourced facts and a list of what isn't known yet, and you can search them. (Stages 7 and 8 were dropped.) Next: the full map experience.
 
 ## Architecture in one picture
 
@@ -64,3 +64,4 @@ Every dataset's version, licence, citation and checksum is in [pipeline/sources.
 - **Plant distribution units:** WGSRPD, 2nd edition (TDWG), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Brummitt (2001).
 - **Names and ranges:** World Checklist of Vascular Plants, version 16, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Govaerts, R. (ed.) (2026), Royal Botanic Gardens, Kew. <https://doi.org/10.34885/egs6-cp24>
 - **Basemap:** made with Natural Earth.
+- **Illustrations:** from Wikimedia Commons. The coffee plate (Köhler, 1887) and *Welwitschia* plate (W. H. Fitch, 1863) are in the public domain. The [*Lysimachia minoricensis* photo](https://commons.wikimedia.org/wiki/File:Lysimachia_minoricensis_kz03.jpg) is by Krzysztof Ziarnek, Kenraiz, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), resized.

@@ -81,3 +81,116 @@
     from Ethiopian coffee landscapes for global conservation in a post-wild world. Communications
     Biology 7: 714.
   doi: 10.1038/s42003-024-06381-5
+
+- key: aerts-2013
+  kind: publication
+  title: >-
+    Genetic variation and risks of introgression in the wild Coffea arabica gene pool in
+    south-western Ethiopian montane rainforests
+  citation: >-
+    Aerts, R. et al. (2013) Genetic variation and risks of introgression in the wild Coffea
+    arabica gene pool in south-western Ethiopian montane rainforests. Evolutionary
+    Applications 6(2): 243–252.
+  doi: 10.1111/j.1752-4571.2012.00285.x
+
+- key: samnegard-2014
+  kind: publication
+  title: >-
+    Dominance of the semi-wild honeybee as coffee pollinator across a gradient of shade-tree
+    structure in Ethiopia
+  citation: >-
+    Samnegård, U., Hambäck, P.A., Nemomissa, S. & Hylander, K. (2014) Dominance of the
+    semi-wild honeybee as coffee pollinator across a gradient of shade-tree structure in
+    Ethiopia. Journal of Tropical Ecology 30(5): 401–408.
+  doi: 10.1017/S0266467414000327
+
+- key: yu-2026
+  kind: publication
+  title: >-
+    Integrated anatomical, biochemical and transcriptomic analysis provide new insights into
+    the photosynthetic regulation and source capacity of Coffea arabica under prolonged
+    differential shading
+  citation: >-
+    Yu, H. et al. (2026) Integrated anatomical, biochemical and transcriptomic analysis
+    provide new insights into the photosynthetic regulation and source capacity of Coffea
+    arabica under prolonged differential shading. Plant Physiology and Biochemistry 240:
+    111951.
+  doi: 10.1016/j.plaphy.2026.111951
+
+- key: moat-2019
+  kind: publication
+  title: >-
+    Least concern to endangered: Applying climate change projections profoundly influences the
+    extinction risk assessment for wild Arabica coffee
+  citation: >-
+    Moat, J., Gole, T.W. & Davis, A.P. (2019) Least concern to endangered: Applying climate
+    change projections profoundly influences the extinction risk assessment for wild Arabica
+    coffee. Global Change Biology 25(2): 390–403.
+  doi: 10.1111/gcb.14341
+
+- key: henschel-2019
+  kind: publication
+  title: >-
+    Roots point to water sources of Welwitschia mirabilis in a hyperarid desert
+  citation: >-
+    Henschel, J.R. et al. (2019) Roots point to water sources of Welwitschia mirabilis in a
+    hyperarid desert. Ecohydrology 12(1): e2039.
+  doi: 10.1002/eco.2039
+
+- key: bombi-2021
+  kind: publication
+  title: >-
+    Very high extinction risk for Welwitschia mirabilis in the northern Namib Desert
+  citation: >-
+    Bombi, P., Salvi, D., Shuuya, T., Vignoli, L. & Wassenaar, T. (2021) Very high extinction
+    risk for Welwitschia mirabilis in the northern Namib Desert. Journal of Arid Environments
+    190: 104529.
+  doi: 10.1016/j.jaridenv.2021.104529
+
+- key: rossello-mayol-2002
+  kind: publication
+  title: >-
+    Seed Germination and Reproductive Features of Lysimachia minoricensis (Primulaceae), a
+    Wild-extinct Plant
+  citation: >-
+    Rosselló, J.A. & Mayol, M. (2002) Seed Germination and Reproductive Features of Lysimachia
+    minoricensis (Primulaceae), a Wild-extinct Plant. Annals of Botany 89(5): 559–562.
+  doi: 10.1093/aob/mcf083
+
+- key: ndilenga-2023
+  kind: publication
+  title: >-
+    Pollination biology of Welwitschia mirabilis in the central Namib Desert, Namibia
+  citation: >-
+    Ndilenga, N.S. (2023) Pollination biology of Welwitschia mirabilis in the central Namib
+    Desert, Namibia. MSc thesis, Stellenbosch University.
+  url: https://scholar.sun.ac.za/handle/10019.1/128848
+
+- key: commons-coffea-plate
+  kind: image_repository
+  title: >-
+    Coffea arabica, from Köhler's Medizinal-Pflanzen
+  citation: >-
+    Wikimedia Commons, file Coffea arabica -Köhler-original.jpg. Public domain.
+  url: https://commons.wikimedia.org/wiki/File:Coffea_arabica_-K%C3%B6hler-original.jpg
+  retrieved_on: 2026-12-15
+
+- key: commons-welwitschia-plate
+  kind: image_repository
+  title: >-
+    Welwitschia mirabilis, Curtis's Botanical Magazine, plate 5368
+  citation: >-
+    Wikimedia Commons, file Curtis's botanical magazine (8272606272).jpg, scanned by the
+    Biodiversity Heritage Library. Public domain.
+  url: https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(8272606272).jpg
+  retrieved_on: 2026-12-15
+
+- key: commons-lysimachia-photo
+  kind: image_repository
+  title: >-
+    Lysimachia minoricensis in a botanical garden in Poznań
+  citation: >-
+    Krzysztof Ziarnek, Kenraiz (2021). Wikimedia Commons, file Lysimachia minoricensis
+    kz03.jpg. CC BY-SA 4.0.
+  url: https://commons.wikimedia.org/wiki/File:Lysimachia_minoricensis_kz03.jpg
+  retrieved_on: 2026-12-15

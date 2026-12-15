@@ -1,0 +1,30 @@
+---
+// The plant's identity, set like the label on a herbarium sheet.
+import type { Plant } from '../generated/contract';
+
+interface Props {
+	plant: Plant;
+	extinct: boolean;
+	/** The common name already shown above the label. */
+	common?: string;
+}
+const { plant: p, extinct, common } = Astro.props;
+const list = (items: string[]) => items.join(', ');
+const rows = [
+	['Family', p.family],
+	['Named by', p.authorship],
+	['Also called', list(p.common_names.map((n) => n.name).filter((name) => name !== common))],
+	['Natural regions', list(p.regions.filter((r) => r.evidence !== 'uncertain').map((r) => r.name)) || 'Not matched yet'],
+	[extinct ? 'Was recorded in' : 'Recorded in', list(p.recorded_units.map((u) => u.name))],
+].filter(([, value]) => value);
+---
+
+<dl class="label">
+	{rows.map(([term, value]) => (<div><dt>{term}</dt><dd>{value}</dd></div>))}
+</dl>
+{p.synonyms.length > 0 && (
+	<details class="synonyms">
+		<summary>{p.synonyms.length === 1 ? '1 older or unaccepted name' : `${p.synonyms.length} older or unaccepted names`}</summary>
+		<p><i>{p.synonyms.join(' · ')}</i></p>
+	</details>
+)}

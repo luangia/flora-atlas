@@ -1,19 +1,41 @@
 ---
+import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
-import { atlas } from '../lib/plants';
+import { picture } from '../lib/pictures';
+import { atlas, plant } from '../lib/plants';
 
 const base = import.meta.env.BASE_URL;
+const plants = atlas().plants.map((p) => ({ ...p, illustration: plant(p.slug).illustration }));
 ---
 
-<Page title="Flora Atlas">
-	<h1>Flora Atlas</h1>
-	<p>Every plant has a place. Every plant has a story. Not every story is fully documented.</p>
-	<ul class="facts">
-		{atlas().plants.map((p) => (
-			<li>
-				<a href={`${base}plants/${p.slug}/`}><i>{p.name}</i></a>
+<Page title="Flora Atlas" description="An atlas of plants, the natural regions they belong to, and what nobody knows about them yet." search={false}>
+	<div class="intro">
+		<h1>Where does a plant belong?</h1>
+		<p>
+			An atlas of plants and the natural regions they grow in. Each page says how well its facts are supported,
+			and what isn't known yet.
+		</p>
+		<form role="search">
+			<label for="search">Search by common or scientific name</label>
+			<input id="search" type="search" name="q" autocomplete="off" spellcheck="false" />
+			<p id="search-status" role="status"></p>
+		</form>
+	</div>
+	<ul id="plants" class="plants">
+		{plants.map((p) => (
+			<li data-slug={p.slug}>
+				<a href={`${base}plants/${p.slug}/`}>
+					<span class="thumb">
+						{p.illustration && <Image src={picture(p.slug)} alt="" width={480} />}
+					</span>
+					<i class="name">{p.name}</i>
+				</a>
 				<span class="quiet">{[p.common_name, p.family].filter(Boolean).join(' · ')}</span>
 			</li>
 		))}
 	</ul>
 </Page>
+
+<script>
+	import '../scripts/search';
+</script>

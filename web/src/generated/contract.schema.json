@@ -5,8 +5,8 @@
       "description": "Everything shared by all plants.",
       "properties": {
         "format": {
-          "const": 1,
-          "default": 1,
+          "const": 2,
+          "default": 2,
           "title": "Format",
           "type": "integer"
         },
@@ -87,12 +87,145 @@
       "title": "CommonName",
       "type": "object"
     },
+    "Gap": {
+      "additionalProperties": false,
+      "description": "A topic the atlas says nothing about, and why.",
+      "properties": {
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "topic_label": {
+          "title": "Topic Label",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "nothing_found",
+            "in_review",
+            "not_researched"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "sources_searched": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources Searched",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note"
+        }
+      },
+      "required": [
+        "topic",
+        "topic_label",
+        "state",
+        "sources_searched",
+        "note"
+      ],
+      "title": "Gap",
+      "type": "object"
+    },
+    "Illustration": {
+      "additionalProperties": false,
+      "description": "Shown only after someone checked that it is the right plant.",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "plate",
+            "herbarium_specimen",
+            "photo"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Creator"
+        },
+        "work_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Work Title"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Year"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "license_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "License Url"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "description",
+        "kind",
+        "creator",
+        "work_title",
+        "year",
+        "license",
+        "license_url",
+        "source"
+      ],
+      "title": "Illustration",
+      "type": "object"
+    },
     "Plant": {
       "additionalProperties": false,
       "properties": {
         "format": {
-          "const": 1,
-          "default": 1,
+          "const": 2,
+          "default": 2,
           "title": "Format",
           "type": "integer"
         },
@@ -132,6 +265,16 @@
           },
           "title": "Synonyms",
           "type": "array"
+        },
+        "illustration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Illustration"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "precision": {
           "enum": [
@@ -177,6 +320,13 @@
           "title": "Statements",
           "type": "array"
         },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
         "sources": {
           "items": {
             "$ref": "#/$defs/Source"
@@ -193,12 +343,14 @@
         "family",
         "common_names",
         "synonyms",
+        "illustration",
         "precision",
         "regions",
         "recorded_units",
         "recorded_area_km2",
         "bounds",
         "statements",
+        "gaps",
         "sources"
       ],
       "title": "Plant",
@@ -226,6 +378,13 @@
           ],
           "title": "Common Name"
         },
+        "other_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Other Names",
+          "type": "array"
+        },
         "family": {
           "title": "Family",
           "type": "string"
@@ -235,6 +394,7 @@
         "slug",
         "name",
         "common_name",
+        "other_names",
         "family"
       ],
       "title": "PlantSummary",

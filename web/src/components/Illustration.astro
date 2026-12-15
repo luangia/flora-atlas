@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { Plant } from '../generated/contract';
+import { picture } from '../lib/pictures';
+
+interface Props {
+	plant: Plant;
+	number: number;
+}
+const { plant, number } = Astro.props;
+const image = plant.illustration;
+const credit = image && [image.creator, image.work_title, image.year].filter(Boolean).join(', ');
+---
+
+<figure class="plate">
+	{image ? (
+		<Image src={picture(plant.slug)} alt={image.description} widths={[400, 800]} sizes="(min-width: 50rem) 26rem, 92vw" loading="eager" />
+		<figcaption>
+			{image.kind === 'photo' && <>{image.description}. </>}
+			<span class="credit">
+				{credit}. {image.license_url ? <a href={image.license_url}>{image.license}</a> : image.license}{' '}
+				<a href={`#source-${image.source}`} aria-label={`Source ${number}`}>[{number}]</a>
+				{image.license_url && ' · resized'}
+			</span>
+		</figcaption>
+	) : (
+		<div class="empty">No illustration we can trust and reuse has been added yet</div>
+	)}
+</figure>

@@ -19,13 +19,19 @@ Each tests a different case: famous and well documented (coffee), geographically
 Each one names its source and where in it to look. The database refuses statements without one. That shows where a claim comes from, not that the source is right.
 
 **Who checked the claims?**
-So far Claude (AI) read the cited passages and wrote them. They haven't had an independent human review yet.
+So far Claude (AI) read the cited passages and wrote them. They haven't had an independent human review yet, and every plant page says so. For some papers only the abstract was open to read; the citation then says "Abstract".
 
 **What do documented, inferred and uncertain mean?**
 A source says it directly; we or the source worked it out, with the method stated; or sources conflict.
 
 **What if nothing is known?**
 "Nobody has looked yet" and "we looked and found nothing" are stored differently, and neither means "no". (ADR-003)
+
+**What if you searched and still found nothing?**
+The page says so and names the sources. For *Lysimachia minoricensis* we looked for how its seeds spread; four sources describe the plant, and none says.
+
+**Why not just cite whatever a search finds?**
+Search summaries make mistakes. One said *Lysimachia* makes 466 seeds where the paper's abstract says 46.6. We only use sources we opened.
 
 **Why not use GBIF sightings as the range?**
 A sighting may be a garden or a farm. Most coffee records are outside its native range. (ADR-009)
@@ -60,6 +66,23 @@ PostGIS does the heavy spatial work once, at build time. Visitors only download 
 
 **Will it scale to hundreds of plants?**
 The slow step cuts all 369 units by all 847 ecoregions once, in about a minute. Each plant is then a quick sum. Research is the real bottleneck.
+
+**How much storage does each plant need?**
+About 0.2 to 0.35 MB on the website, nearly all of it the illustration. The map file (15 MB) is shared, so it doesn't grow. A free Cloudflare Pages site holds 20,000 files, and a plant uses six or seven, so roughly 2,800 plants would fit.
+
+## Design
+
+**Why does it look like a herbarium sheet?**
+Botanists have labelled pressed plants this way for centuries: name, family, who named it, where it's from. The atlas holds the same kind of information.
+
+**Why does each evidence label have a shape as well as a colour?**
+Some people can't tell the colours apart. A filled square means documented, an empty one inferred, a dashed one uncertain, and the word is always next to it.
+
+**Where do the illustrations come from?**
+Wikimedia Commons: two public-domain plates from the 1800s and one Creative Commons photo. Each was looked at to check it shows the right plant. We found no old plate of *Lysimachia minoricensis*, so its photo comes from a botanical garden, and the caption says that.
+
+**Does the site track visitors?**
+No. Fonts, map and search all come from the site itself, so no other company sees your visit.
 
 **Can someone else reproduce it?**
 Yes. Datasets are pinned by checksum, and GitHub rebuilds everything from scratch and runs the tests on every push. If Kew replaces its file, the build stops until the new version is reviewed.

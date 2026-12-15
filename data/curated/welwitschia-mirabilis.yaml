@@ -27,6 +27,57 @@ claims:
       - {source: wiland-szymanska-2023, locator: "Introduction: up to 2,000 years"}
       - {source: wan-2021, locator: "Introduction: several thousand years"}
 
+  - topic: adaptation
+    statement: >-
+      At a study site in the Namib with about 31 mm of rain a year, it lived mainly on rainwater
+      held in shallow soil layers. Fog and dew added a little. The groundwater, 57–75 m down, was
+      not its main source.
+    evidence: inferred
+    method: >-
+      The study compared the natural chemical signature (isotopes) of water in the plants and the
+      soil, and mapped where the roots grow.
+    verified_on: 2026-12-15
+    citations: [{source: henschel-2019, locator: Abstract}]
+
+  - topic: pollination
+    statement: >-
+      Insects make a significant contribution to seed production. A study in the central Namib
+      recorded 24 kinds, and six of them made 86% of the visits.
+    evidence: documented
+    verified_on: 2026-12-15
+    citations: [{source: ndilenga-2023, locator: Abstract}]
+
+  - topic: pollination
+    statement: >-
+      Some seeds form even when insects are kept away. Wind may carry the pollen, or the plant may
+      make seeds without it. The study leaves both possibilities open.
+    evidence: uncertain
+    verified_on: 2026-12-15
+    citations: [{source: ndilenga-2023, locator: Abstract}]
+
+  - topic: seed_dispersal
+    statement: >-
+      Its pollen and seeds seem to travel only short distances: stands as little as 18 km apart
+      exchange very few genes.
+    evidence: inferred
+    method: >-
+      Earlier genetic studies compared stands in the central Namib. The cited paper summarizes
+      them.
+    verified_on: 2026-12-15
+    citations: [{source: jurgens-2021, locator: Introduction}]
+
+  - topic: conservation
+    statement: >-
+      In the northern Kunene region of Namibia, researchers found 1,330 plants in 12 small,
+      isolated stands. They rated these populations Endangered, because climate change is expected
+      to lower the quality of the habitat by about 69%. Other areas lack the data for a similar assessment.
+    evidence: inferred
+    method: >-
+      The authors applied the IUCN criteria to field counts and climate projections. The rating
+      covers these stands only, not the whole species.
+    verified_on: 2026-12-15
+    citations: [{source: bombi-2021, locator: Abstract}]
+
 ecoregions:
   - name: Namib Desert
     note: >-
@@ -59,3 +110,16 @@ ecoregions:
       their published coordinates.
     verified_on: 2026-12-14
     citations: [{source: jurgens-2021, locator: Table of sampled populations}]
+
+illustrations:
+  - description: >-
+      Botanical plate of two Welwitschia plants, each with a woody stem and long, curling,
+      strap-shaped green leaves, one of them bearing red cones
+    kind: plate
+    image_url: https://commons.wikimedia.org/wiki/File:Curtis%27s_botanical_magazine_(8272606272).jpg
+    creator: Walter Hood Fitch
+    work_title: Curtis's Botanical Magazine, plate 5368
+    year: 1863
+    license: Public domain
+    taxon_checked_on: 2026-12-15  # plate number and the two-leaved plant both match
+    source: commons-welwitschia-plate

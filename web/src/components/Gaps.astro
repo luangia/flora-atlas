@@ -1,0 +1,34 @@
+---
+// Every topic the page is silent about, keeping "we looked" apart from "nobody has looked".
+import type { Gap } from '../generated/contract';
+import Prose from './Prose.astro';
+
+interface Props {
+	gaps: Gap[];
+}
+const { gaps } = Astro.props;
+const searched = gaps.filter((g) => g.state === 'nothing_found');
+const names = (state: Gap['state']) => gaps.filter((g) => g.state === state).map((g) => g.topic_label).join(' · ');
+---
+
+{gaps.length > 0 && (
+	<section class="gaps">
+		<h2>What we don't know yet</h2>
+		{searched.length > 0 && (
+			<>
+				<h3>We looked and found nothing reliable</h3>
+				<ul>
+					{searched.map((g) => (
+						<li>
+							<b>{g.topic_label}.</b> {g.note && <Prose text={g.note} />}{' '}
+							<span class="quiet">Searched: {g.sources_searched.join('; ')}.</span>
+						</li>
+					))}
+				</ul>
+			</>
+		)}
+		{names('in_review') && (<><h3>Still being checked</h3><p>{names('in_review')}</p></>)}
+		{names('not_researched') && (<><h3>Not researched for this atlas yet</h3><p>{names('not_researched')}</p></>)}
+		<p class="quiet">A gap here says something about our knowledge, not about the plant.</p>
+	</section>
+)}

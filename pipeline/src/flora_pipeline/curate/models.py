@@ -119,7 +119,7 @@ class Assertion(Model):
 
 class Claim(Assertion):
     topic: Topic
-    statement: Text
+    statement: Text  # *asterisks* set scientific names in italics
     value: dict[str, Any] | None = None
 
 
@@ -201,14 +201,24 @@ class ConservationAssessment(Assertion):
 
 
 class Illustration(Model):
+    """The picture itself is kept as web/src/assets/illustrations/<slug>.jpg."""
+
+    description: Text  # read aloud to people who can't see it; for photos, say where
     kind: Literal["plate", "herbarium_specimen", "photo"]
     image_url: Text
     creator: Text | None = None
     work_title: Text | None = None
     year: int | None = None
     license: Text
-    taxon_checked_on: date | None = None
+    license_url: Text | None = None
+    taxon_checked_on: date | None = None  # leave out until someone has looked: it stays hidden
     source: Text
+
+    @model_validator(mode="after")
+    def _creative_commons_needs_credit(self) -> Self:
+        if self.license.startswith("CC BY") and not (self.creator and self.license_url):
+            raise ValueError("a Creative Commons licence needs `creator` and `license_url`")
+        return self
 
 
 class Coverage(Model):

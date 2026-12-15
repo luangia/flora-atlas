@@ -6,9 +6,11 @@ import shutil
 import subprocess
 
 import pytest
+from pydantic import ValidationError
 
 from flora_pipeline.curate.load import load_species, read_curated
-from flora_pipeline.curate.models import Species
+from flora_pipeline.curate.models import Illustration, Species
+from flora_pipeline.db import REPO_ROOT
 from flora_pipeline.export.models import Atlas, Plant
 from flora_pipeline.export.plants import (
     MAP_SOURCES,
@@ -112,6 +114,50 @@ def test_map_credits_every_dataset_it_draws(atlas, tmp_path):
     credited = {s.key for s in index.map_sources if s.license}
     assert credited == set(MAP_SOURCES)
     assert {source for _, _, source in LAYERS.values()} <= credited
+
+
+@every_plant
+def test_every_topic_is_either_shown_or_listed_as_a_gap(atlas, slug):
+    """A silent topic must say why it is silent, and never both ways."""
+    plant = build_plant(atlas, slug)
+    gaps = [g.topic for g in plant.gaps]
+    shown = {s.topic for s in plant.statements}
+    shown |= {"habitat"} if plant.regions else set()
+    shown |= {"illustration"} if plant.illustration else set()
+    topics = {t for (t,) in atlas.execute("SELECT key FROM topic")}
+    assert len(gaps) == len(set(gaps)) and not shown & set(gaps)
+    # The imported range fills these two without a statement.
+    assert topics - shown - set(gaps) <= {"native_range", "present_distribution"}
+    for gap in plant.gaps:
+        assert bool(gap.sources_searched) >= (gap.state == "nothing_found")
+
+
+@every_plant
+def test_illustrations_carry_their_credit(atlas, slug):
+    plant = build_plant(atlas, slug)
+    if image := plant.illustration:
+        assert image.creator and image.year and image.description and image.license
+        assert image.source in {s.key for s in plant.sources}
+        assert (REPO_ROOT / "web/src/assets/illustrations" / f"{slug}.jpg").exists()
+
+
+def test_unchecked_illustrations_stay_hidden(atlas):
+    atlas.execute("UPDATE illustration SET taxon_checked_on = NULL")
+    plant = build_plant(atlas, "coffea-arabica")
+    assert plant.illustration is None
+    assert "illustration" in {g.topic for g in plant.gaps}
+
+
+def test_creative_commons_needs_credit():
+    image = {
+        "description": "A leaf",
+        "kind": "photo",
+        "image_url": "https://example.org/leaf.jpg",
+        "license": "CC BY-SA 4.0",
+        "source": "wcvp",
+    }
+    with pytest.raises(ValidationError, match="creator"):
+        Illustration.model_validate(image)
 
 
 # --- Geometry -----------------------------------------------------------------------------

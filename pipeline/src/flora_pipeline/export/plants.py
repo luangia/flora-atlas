@@ -125,20 +125,40 @@ def build_plant(conn: psycopg.Connection, slug: str) -> Plant:
         WHERE n.taxon_id = %(id)s GROUP BY 1, 2 ORDER BY 2
         """
     )
+    illustrations = rows(
+        """
+        SELECT i.description, i.kind, i.creator, i.work_title, i.year, i.license, i.license_url,
+               s.key AS source
+        FROM illustration i JOIN source s ON s.id = i.source_id
+        WHERE i.taxon_id = %(id)s AND i.taxon_checked_on IS NOT NULL ORDER BY i.id LIMIT 1
+        """
+    )
+    gaps = rows(
+        """
+        SELECT k.topic, t.label AS topic_label, c.note,
+               CASE k.status WHEN 'undocumented' THEN 'nothing_found' ELSE k.status END AS state,
+               COALESCE(k.sources_searched, '{}') AS sources_searched
+        FROM knowledge_state k JOIN topic t ON t.key = k.topic
+        LEFT JOIN coverage c ON c.taxon_id = k.taxon_id AND c.topic = k.topic
+        WHERE k.taxon_id = %(id)s AND k.status <> 'known' ORDER BY k.sort_order
+        """
+    )
     area = rows("SELECT area_km2 FROM native_range WHERE taxon_id = %(id)s")
     cited = {c["source"] for item in (*statements, *regions) for c in item["citations"]}
-    cited |= {taxon["key"]} | {n["key"] for n in names}
+    cited |= {taxon["key"]} | {n["key"] for n in names} | {i["source"] for i in illustrations}
     return Plant(
         **{k: taxon[k] for k in ("slug", "name", "authorship", "family", "precision")},
         common_names=[
             {"name": n["name"], "language": n["language"]} for n in names if n["kind"] == "common"
         ],
         synonyms=[n["name"] for n in names if n["kind"] == "synonym"],
+        illustration=illustrations[0] if illustrations else None,
         regions=regions,
         recorded_units=units,
         recorded_area_km2=round(area[0]["area_km2"]),
         bounds=bounds(conn, taxon["id"]),
         statements=statements,
+        gaps=gaps,
         sources=sources(conn, cited),
     )
 
@@ -153,6 +173,18 @@ def build_range(conn: psycopg.Connection, slug: str) -> str:
     ).fetchone()[0]
 
 
+def summary(p: Plant) -> dict:
+    english = next((n.name for n in p.common_names if n.language == "en"), None)
+    others = {n.name for n in p.common_names} | set(p.synonyms)
+    return {
+        "slug": p.slug,
+        "name": p.name,
+        "common_name": english,
+        "other_names": sorted(others - {english}),
+        "family": p.family,
+    }
+
+
 def export_plants(conn: psycopg.Connection, directory: Path) -> list[Plant]:
     """Write every plant, and remove files of plants that are no longer listed."""
     folder = directory / "plants"
@@ -165,15 +197,7 @@ def export_plants(conn: psycopg.Connection, directory: Path) -> list[Plant]:
         (folder / f"{plant.slug}.json").write_text(plant.model_dump_json(indent=1))
         (folder / f"{plant.slug}.range.geojson").write_text(build_range(conn, plant.slug))
     atlas = Atlas(
-        plants=[
-            {
-                "slug": p.slug,
-                "name": p.name,
-                "common_name": next((n.name for n in p.common_names if n.language == "en"), None),
-                "family": p.family,
-            }
-            for p in plants
-        ],
+        plants=[summary(p) for p in plants],
         map_sources=sources(conn, set(MAP_SOURCES)),
     )
     (directory / "atlas.json").write_text(atlas.model_dump_json(indent=1))

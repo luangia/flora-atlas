@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { publicDir } from 'astro:config/server';
 import type { Atlas, Plant, Source } from '../generated/contract';
 
-const FORMAT = 1;
+const FORMAT = 2;
 const folder = join(fileURLToPath(publicDir), 'atlas');
 
 function read<T extends { format: number }>(file: string): T {
