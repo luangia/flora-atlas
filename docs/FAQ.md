@@ -1,0 +1,59 @@
+# Flora Atlas — Questions People Might Ask
+
+For anyone curious about the project: visitors, reviewers, interviewers. Updated at the end of every stage. "ADR" numbers refer to the project's decision log, which isn't published.
+
+## The idea
+
+**Why ecoregions and not countries?**
+Plants don't follow borders. *Welwitschia* has one desert range that happens to cross Angola and Namibia. (ADR-002, ADR-010)
+
+**Then why does the data use country-like units?**
+Botanists record ranges in "botanical countries" (WGSRPD), and Kew's global checklist uses them. We record in those units and express the result as natural regions.
+
+**Why only three plants?**
+Each tests a different case: famous and well documented (coffee), geographically striking (*Welwitschia*), extinct in the wild (*Lysimachia*). Adding one takes a line in `plants.yaml`; researching one takes longer.
+
+## Trusting the content
+
+**How do I know a statement is true?**
+Each one names its source and where in it to look. The database refuses statements without one. That shows where a claim comes from, not that the source is right.
+
+**Who checked the claims?**
+So far Claude (AI) read the cited passages and wrote them. They haven't had an independent human review yet.
+
+**What do documented, inferred and uncertain mean?**
+A source says it directly; we or the source worked it out, with the method stated; or sources conflict.
+
+**What if nothing is known?**
+"Nobody has looked yet" and "we looked and found nothing" are stored differently, and neither means "no". (ADR-003)
+
+**Why not use GBIF sightings as the range?**
+A sighting may be a garden or a farm. Most coffee records are outside its native range. (ADR-009)
+
+## Geography
+
+**Why does the atlas separate "candidate" and "home" ecoregions?**
+Overlaying *Welwitschia*'s recorded range says it mostly lives in wet woodland, because the record covers all of Angola. Of 29 published sites, none is there. Calculation gives candidates; research picks homes. (ADR-016)
+
+**Is coffee native to Yemen?**
+Sources disagree. One genomic study describes a native population; another paper says it was brought from Ethiopia; Kew doesn't list it. We record it as uncertain.
+
+**How are areas measured?**
+In an equal-area projection (EPSG:6933). Web Mercator would make the northern taiga almost five times too big. (ADR-007)
+
+**What was the strangest bug?**
+Magadan, in Russia, measured 8.5 million km² instead of 1.2. Its outline passed the 180° line by about a metre, and the projection wrapped it around the world.
+
+## Engineering
+
+**Why a database if the site is static?**
+PostGIS does the heavy spatial work once, at build time. Visitors only download finished files, so hosting is cheap and simple. (ADR-001)
+
+**Will it scale to hundreds of plants?**
+The slow step cuts all 369 units by all 847 ecoregions once, in about a minute. Each plant is then a quick sum. Research is the real bottleneck.
+
+**Can someone else reproduce it?**
+Yes. Datasets are pinned by checksum, and GitHub rebuilds everything from scratch and runs the tests on every push. If Kew replaces its file, the build stops until the new version is reviewed.
+
+**How was AI used?**
+Claude wrote the code and drafted the content under the author's direction, stage by stage, with every significant decision written down.

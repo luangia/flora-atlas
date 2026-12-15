@@ -49,6 +49,11 @@ Each plant is one line in `data/curated/plants.yaml`. It gets its own research f
 | `data/raw`, `interim`, `build` | Downloads and generated files (git-ignored; some sources forbid redistribution) |
 | `web/` | Astro static site |
 
+## Learn more
+
+- [Questions people might ask](docs/FAQ.md)
+- [Lessons from each stage](docs/learning/): the concepts, decisions and mistakes behind the code
+
 ## Data and licensing
 
 Every dataset's version, licence, citation and checksum is in [pipeline/sources.yaml](pipeline/sources.yaml). Raw datasets are never committed.
