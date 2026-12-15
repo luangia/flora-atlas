@@ -21,8 +21,37 @@ claims:
 
   - topic: native_range
     statement: >-
-      Coffee may also be native to Yemen. One genomic study describes a native population there,
-      but Kew's checklist does not list Yemen for this species.
+      Coffee may also be native to Yemen, but sources disagree. One genomic study describes a
+      native population there; another paper says Yemen's coffee came from Ethiopia. Kew's
+      checklist does not list Yemen for this species.
     evidence: uncertain
     verified_on: 2026-12-14
-    citations: [{source: salojarvi-2024, locator: Results}]
+    citations:
+      - {source: salojarvi-2024, locator: Results}
+      - {source: hylander-2024, locator: Introduction, stance: contradicts}
+
+ecoregions:
+  - name: Ethiopian montane forests
+    note: >-
+      The main wild populations are in the highlands of south-western Ethiopia, mostly between
+      about 1,200 and 1,950 m. RESOLVE draws no montane forest on the Boma Plateau in South Sudan,
+      where a small wild population also grows.
+    evidence: inferred
+    method: >-
+      The source names Moist Evergreen Afromontane Forest and Transitional Rain Forest. We matched
+      them to the closest RESOLVE ecoregion in the same highlands.
+    verified_on: 2026-12-14
+    citations:
+      - {source: davis-2012, locator: Introduction and Methods}
+      - {source: hylander-2024, locator: Introduction}
+
+  - name: East African montane forests
+    note: >-
+      Only for Mount Marsabit in northern Kenya, an isolated forest about 500 km from the main
+      population. One source calls coffee's wild presence there "most likely".
+    evidence: uncertain
+    method: Mount Marsabit's location was looked up on the RESOLVE map.
+    verified_on: 2026-12-14
+    citations:
+      - {source: davis-2012, locator: Introduction and Methods}
+      - {source: hylander-2024, locator: Introduction}

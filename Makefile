@@ -11,7 +11,7 @@ PSQL := docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup env db-up db-down db-reset db-psql migrate reference reference-report \
-        species add-plant crosscheck validate curate curated-schema \
+        species add-plant crosscheck ranges validate curate curated-schema \
         check test lint web-dev web-build
 
 help: ## List available commands
@@ -42,6 +42,7 @@ migrate: ## Apply pending database migrations
 
 reference: migrate ## Download, verify, load and repair the reference geography
 	cd pipeline && uv run python -m flora_pipeline.ingest.reference
+	cd pipeline && uv run python -m flora_pipeline.analyse.overlay
 
 reference-report: ## Summarise loaded layers, repairs and 180-degree features
 	cd pipeline && uv run python -m flora_pipeline.ingest.report
@@ -55,6 +56,9 @@ add-plant: ## Look up a plant and add it to the list: make add-plant NAME="Coffe
 
 crosscheck: ## Ask GBIF and Wikidata whether our plant IDs agree
 	cd pipeline && uv run python -m flora_pipeline.ingest.crosscheck check
+
+ranges: ## Show which ecoregions each plant's recorded range covers
+	cd pipeline && uv run python -m flora_pipeline.analyse.ranges
 
 validate: ## Check the plant list and research files (no database needed)
 	cd pipeline && uv run python -m flora_pipeline.curate.load --check

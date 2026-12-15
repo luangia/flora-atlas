@@ -146,6 +146,17 @@ class Distribution(Assertion):
         return "native_range" if self.establishment_means == "native" else "present_distribution"
 
 
+class HomeEcoregion(Assertion):
+    """A natural region a source says the plant grows in. Must lie in its recorded range."""
+
+    name: Text  # as RESOLVE spells it; `make ranges` lists the candidates
+    note: Text | None = None
+
+    @property
+    def topic(self) -> Topic:
+        return "habitat"
+
+
 class Place(Model):
     name: Text
     lon: Annotated[float, Field(ge=-180, le=180)] | None = None
@@ -221,16 +232,18 @@ class Species(Model):
     claims: list[Claim] = []
     interactions: list[Interaction] = []
     distributions: list[Distribution] = []
+    ecoregions: list[HomeEcoregion] = []
     events: list[HistoricalEvent] = []
     conservation: list[ConservationAssessment] = []
     illustrations: list[Illustration] = []
     coverage: list[Coverage] = []
 
-    def assertions(self) -> list[Claim | Interaction | Distribution | HistoricalEvent]:
+    def assertions(self) -> list[Assertion]:
         return [
             *self.claims,
             *self.interactions,
             *self.distributions,
+            *self.ecoregions,
             *self.events,
             *self.conservation,
         ]

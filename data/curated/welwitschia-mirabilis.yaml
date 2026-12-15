@@ -26,3 +26,36 @@ claims:
     citations:
       - {source: wiland-szymanska-2023, locator: "Introduction: up to 2,000 years"}
       - {source: wan-2021, locator: "Introduction: several thousand years"}
+
+ecoregions:
+  - name: Namib Desert
+    note: >-
+      13 of 29 sampled sites, from the Etendeka area south to the Kuiseb River.
+    evidence: inferred
+    method: >-
+      The 29 sampled sites in the source's table of populations were placed on the RESOLVE map by
+      their published coordinates.
+    verified_on: 2026-12-14
+    citations: [{source: jurgens-2021, locator: Table of sampled populations}]
+
+  - name: Kaokoveld desert
+    note: >-
+      8 of 29 sampled sites, in south-western Angola and north-western Namibia.
+    evidence: inferred
+    method: >-
+      The 29 sampled sites in the source's table of populations were placed on the RESOLVE map by
+      their published coordinates.
+    verified_on: 2026-12-14
+    citations: [{source: jurgens-2021, locator: Table of sampled populations}]
+
+  - name: Namibian savanna woodlands
+    note: >-
+      7 of 29 sampled sites. Five lie within about 6 km of the desert ecoregions, so this may
+      partly reflect how the boundary was drawn. The 29th site is 8 km inside Angolan mopane
+      woodlands, which we leave out: the source says mopane trees outcompete this plant.
+    evidence: inferred
+    method: >-
+      The 29 sampled sites in the source's table of populations were placed on the RESOLVE map by
+      their published coordinates.
+    verified_on: 2026-12-14
+    citations: [{source: jurgens-2021, locator: Table of sampled populations}]

@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 4 of 12 complete. The first three plants have names, identifiers, native ranges and a few sourced claims. Next: matching ranges to ecoregions.
+**Status:** Stage 5 of 12 complete. Three plants have sourced names, ranges and natural regions. Next: the first map.
 
 ## Architecture in one picture
 
@@ -22,8 +22,9 @@ Requirements: Docker, [uv](https://docs.astral.sh/uv/), [fnm](https://github.com
 ```bash
 make setup     # install Python + Node dependencies (creates .env)
 make db-up     # start PostGIS on localhost:5433
-make reference # download and load the reference geography (~160 MB, first run takes several minutes)
+make reference # download and load the reference geography and compare it (~160 MB, first run takes several minutes)
 make species   # import the listed plants from Kew's checklist (~84 MB, first run only)
+make ranges    # show which ecoregions each plant's recorded range covers
 make check     # verify the database, the Python geo stack, tests and the web build
 ```
 

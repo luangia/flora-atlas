@@ -52,3 +52,32 @@
     Mediterranean Island Plants, update 2017.
   url: https://iucn-mpsg.org/species/29
   retrieved_on: 2026-12-14
+
+- key: jurgens-2021
+  kind: publication
+  title: "Welwitschia: Phylogeography of a living fossil, diversified within a desert refuge"
+  citation: >-
+    Jürgens, N., Oncken, I., Oldeland, J., Gunter, F. & Rudolph, B. (2021) Welwitschia:
+    Phylogeography of a living fossil, diversified within a desert refuge. Scientific Reports
+    11: 2385.
+  doi: 10.1038/s41598-021-81150-6
+
+- key: davis-2012
+  kind: publication
+  title: >-
+    The Impact of Climate Change on Indigenous Arabica Coffee (Coffea arabica): Predicting Future
+    Trends and Identifying Priorities
+  citation: >-
+    Davis, A.P., Gole, T.W., Baena, S. & Moat, J. (2012) The Impact of Climate Change on
+    Indigenous Arabica Coffee (Coffea arabica): Predicting Future Trends and Identifying
+    Priorities. PLoS ONE 7(11): e47981.
+  doi: 10.1371/journal.pone.0047981
+
+- key: hylander-2024
+  kind: publication
+  title: Lessons from Ethiopian coffee landscapes for global conservation in a post-wild world
+  citation: >-
+    Hylander, K., Nemomissa, S., Fischer, J., Zewdie, B., Ayalew, B. & Tack, A.J.M. (2024) Lessons
+    from Ethiopian coffee landscapes for global conservation in a post-wild world. Communications
+    Biology 7: 714.
+  doi: 10.1038/s42003-024-06381-5

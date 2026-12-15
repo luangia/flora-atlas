@@ -31,3 +31,17 @@ claims:
     citations:
       - {source: iucn-mpsg-lysimachia, locator: Why is it threatened; What has been done}
       - {source: galicia-herbada-red-book, locator: Distribución y hábitat}
+
+  - topic: native_range
+    statement: >-
+      Its recorded range overstates where it grew. The recording unit covers all the Balearic
+      Islands, about seven times the area of Menorca, and the plant was known from one ravine
+      there.
+    value: {unit_km2: 5102, menorca_km2: 727}
+    evidence: inferred
+    method: Menorca's outline was measured against the whole WGSRPD unit BAL in EPSG:6933.
+    verified_on: 2026-12-14
+    citations:
+      - {source: wgsrpd_l3, locator: Unit BAL}
+      - {source: wcvp, locator: plant_name_id 2492948}
+      - {source: galicia-herbada-red-book, locator: Distribución y hábitat}

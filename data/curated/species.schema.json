@@ -519,6 +519,80 @@
       "title": "HistoricalEvent",
       "type": "object"
     },
+    "HomeEcoregion": {
+      "additionalProperties": false,
+      "description": "A natural region a source says the plant grows in. Must lie in its recorded range.",
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "name"
+      ],
+      "title": "HomeEcoregion",
+      "type": "object"
+    },
     "Illustration": {
       "additionalProperties": false,
       "properties": {
@@ -848,6 +922,14 @@
         "$ref": "#/$defs/Distribution"
       },
       "title": "Distributions",
+      "type": "array"
+    },
+    "ecoregions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/HomeEcoregion"
+      },
+      "title": "Ecoregions",
       "type": "array"
     },
     "events": {

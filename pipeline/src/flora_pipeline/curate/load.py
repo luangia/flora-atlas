@@ -10,6 +10,7 @@ transaction, and leaves rows imported from datasets (origin = 'ingested') alone.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import sys
 from dataclasses import dataclass
@@ -29,6 +30,7 @@ from flora_pipeline.curate.models import (
     ConservationAssessment,
     Distribution,
     HistoricalEvent,
+    HomeEcoregion,
     Interaction,
     Plant,
     Reference,
@@ -116,8 +118,19 @@ def load_reference(conn: psycopg.Connection, ref: Reference) -> int:
     return upsert(conn, "source", "key", row)
 
 
-def _details(item: Assertion) -> tuple[str, dict[str, Any]]:
+def _ecoregion_id(conn: psycopg.Connection, name: str) -> int:
+    ids = dict(conn.execute("SELECT eco_name, eco_id FROM ref.resolve_ecoregion").fetchall())
+    if name in ids:
+        return ids[name]
+    close = difflib.get_close_matches(name, ids, n=3)
+    hint = f" Did you mean: {'; '.join(close)}?" if close else ""
+    raise CurationError(f"RESOLVE has no ecoregion called {name!r}.{hint}")
+
+
+def _details(conn: psycopg.Connection, item: Assertion) -> tuple[str, dict[str, Any]]:
     """The detail table for an assertion, and its row."""
+    if isinstance(item, HomeEcoregion):
+        return "home_ecoregion", {"eco_id": _ecoregion_id(conn, item.name), "note": item.note}
     if isinstance(item, HistoricalEvent):
         bounds = year_bounds(item.date) if item.date else (None, None, False)
         place = item.place
@@ -185,7 +198,7 @@ def load_species(conn: psycopg.Connection, slug: str, species: Species) -> None:
             insert(conn, "coverage", item.model_dump() | owner)
 
         for item in species.assertions():
-            table, details = _details(item)
+            table, details = _details(conn, item)
             assertion_id = conn.execute(
                 "INSERT INTO assertion "
                 "(taxon_id, kind, topic, evidence_class, method, verified_on, origin) "
@@ -213,8 +226,11 @@ def load_species(conn: psycopg.Connection, slug: str, species: Species) -> None:
         if clashes:
             topics = ", ".join(t for (t,) in clashes)
             raise CurationError(f"{slug}: coverage contradicts the database: {topics}")
-        # Run the deferred completeness checks now, so an error names this species.
-        conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
+        # Run the deferred checks now, so an error names this species.
+        try:
+            conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
+        except psycopg.errors.IntegrityConstraintViolation as exc:
+            raise CurationError(exc.diag.message_primary) from exc
         conn.execute("SET CONSTRAINTS ALL DEFERRED")
 
 

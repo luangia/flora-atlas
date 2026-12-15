@@ -258,7 +258,7 @@ def main() -> int:
         with psycopg.connect(database_url()) as conn:
             source_id = upsert_source(conn, source, retrieved_at)
             removed = import_plants(conn, plants, records, source_id, retrieved_at.date())
-    except CurationError as exc:
+    except (CurationError, psycopg.errors.IntegrityConstraintViolation) as exc:
         print(f"Plants could not be imported:\n{exc}", file=sys.stderr)
         return 1
 
