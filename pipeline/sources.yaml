@@ -1,0 +1,103 @@
+# Every external dataset the pipeline may download.
+#
+# sha256 pins the exact bytes we reviewed. If a publisher changes a file, the download is
+# refused: inspect the new file, then update `version` and `sha256` here in a reviewed commit.
+
+- key: wgsrpd_l3
+  title: World Geographical Scheme for Recording Plant Distributions, Level 3
+  publisher: Biodiversity Information Standards (TDWG)
+  url: https://github.com/tdwg/wgsrpd
+  version: 2nd edition (commit 52da782)
+  license: "unstated (TDWG standard)"
+  license_url: null
+  citation: >-
+    Brummitt, R.K. (2001) World Geographical Scheme for Recording Plant Distributions,
+    Edition 2. Hunt Institute for Botanical Documentation, Pittsburgh.
+  notes: >-
+    The repository has no licence file. Units are bounded by political borders or coastlines,
+    so they record distributions but do not express natural geography (ADR-002).
+  files:
+    - name: level3.shp
+      url: https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/level3/level3.shp
+      sha256: df202da01ea58a46c6f7a7674bd61f438fbef6c43f3ca1f05855852fab6eb8a5
+    - name: level3.shx
+      url: https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/level3/level3.shx
+      sha256: 664641ae7afd886367f380d92bb3ba7ae0b380546ab1884d3cb11c9b163d568a
+    - name: level3.dbf
+      url: https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/level3/level3.dbf
+      sha256: c9509d9678ffd118922651d129dc15f2af34052fcf988080449ff5905c759506
+    - name: level3.prj
+      url: https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/level3/level3.prj
+      sha256: a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4
+
+- key: resolve_ecoregions_2017
+  title: RESOLVE Ecoregions 2017
+  publisher: RESOLVE
+  url: https://ecoregions.appspot.com/
+  version: "2017"
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  citation: >-
+    Dinerstein, E. et al. (2017) An Ecoregion-Based Approach to Protecting Half the
+    Terrestrial Realm. BioScience 67(6): 534-545. https://doi.org/10.1093/biosci/bix014
+  notes: The licence is also stated per feature, in the LICENSE attribute.
+  files:
+    - name: Ecoregions2017.zip
+      url: https://storage.googleapis.com/teow2016/Ecoregions2017.zip
+      sha256: be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60
+
+- key: ne_10m_land
+  title: Natural Earth 1:10m land
+  publisher: Natural Earth
+  url: https://www.naturalearthdata.com/
+  version: 5.1.1
+  license: Public domain
+  license_url: https://www.naturalearthdata.com/about/terms-of-use/
+  citation: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  notes: Basemap.
+  files:
+    - name: ne_10m_land.zip
+      url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip
+      sha256: e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc
+
+- key: ne_10m_lakes
+  title: Natural Earth 1:10m lakes and reservoirs
+  publisher: Natural Earth
+  url: https://www.naturalearthdata.com/
+  version: 5.0.0
+  license: Public domain
+  license_url: https://www.naturalearthdata.com/about/terms-of-use/
+  citation: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  notes: Includes reservoirs (human-made), identified by featurecla.
+  files:
+    - name: ne_10m_lakes.zip
+      url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes.zip
+      sha256: 0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a
+
+- key: ne_10m_rivers
+  title: Natural Earth 1:10m rivers and lake centerlines
+  publisher: Natural Earth
+  url: https://www.naturalearthdata.com/
+  version: 5.0.0
+  license: Public domain
+  license_url: https://www.naturalearthdata.com/about/terms-of-use/
+  citation: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  notes: ne_id is not unique in this file.
+  files:
+    - name: ne_10m_rivers_lake_centerlines.zip
+      url: https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip
+      sha256: ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38
+
+- key: ne_10m_admin0_lines
+  title: Natural Earth 1:10m admin-0 land boundary lines
+  publisher: Natural Earth
+  url: https://www.naturalearthdata.com/
+  version: 5.1.0
+  license: Public domain
+  license_url: https://www.naturalearthdata.com/about/terms-of-use/
+  citation: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  notes: Political context only; off by default (ADR-010).
+  files:
+    - name: ne_10m_admin_0_boundary_lines_land.zip
+      url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_boundary_lines_land.zip
+      sha256: 16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe

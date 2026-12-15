@@ -10,10 +10,11 @@ NODE := fnm exec --using=$(shell cat web/.nvmrc)
 PSQL := docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup env db-up db-down db-reset db-psql check test lint web-dev web-build
+.PHONY: help setup env db-up db-down db-reset db-psql migrate reference reference-report \
+        check test lint web-dev web-build
 
 help: ## List available commands
-	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
 
 env: ## Create .env from .env.example if it doesn't exist
 	@test -f .env || (cp .env.example .env && echo "Created .env from .env.example")
@@ -34,6 +35,15 @@ db-reset: ## Delete the database volume and start fresh (rebuildable by design)
 
 db-psql: ## Open a SQL shell inside the database container
 	$(PSQL)
+
+migrate: ## Apply pending database migrations
+	cd pipeline && uv run python -m flora_pipeline.db
+
+reference: migrate ## Download, verify, load and repair the reference geography
+	cd pipeline && uv run python -m flora_pipeline.ingest.reference
+
+reference-report: ## Summarise loaded layers, repairs and 180-degree features
+	cd pipeline && uv run python -m flora_pipeline.ingest.report
 
 test: ## Run pipeline tests
 	cd pipeline && uv run pytest

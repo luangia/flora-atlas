@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 1 of 12 (project scaffold). See [the roadmap](docs/PROJECT_PLAN.md).
+**Status:** Stage 2 of 12 complete (reference geography). Next: the evidence-driven data model.
 
 ## Architecture in one picture
 
@@ -13,16 +13,17 @@ External datasets ──► pipeline/ (Python) ──► PostGIS (Docker) ──
                        ingest · analyse · export      build time only                              deployed to Cloudflare Pages
 ```
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
+PostGIS does the analysis at build time. The published site is static files, with no server.
 
 ## Quick start
 
 Requirements: Docker, [uv](https://docs.astral.sh/uv/), [fnm](https://github.com/Schniz/fnm) (`fnm install 24`), pnpm, make.
 
 ```bash
-make setup    # install Python + Node dependencies (creates .env)
-make db-up    # start PostGIS on localhost:5433
-make check    # verify the database, the Python geo stack, tests and the web build
+make setup     # install Python + Node dependencies (creates .env)
+make db-up     # start PostGIS on localhost:5433
+make reference # download and load the reference geography (~160 MB, first run takes several minutes)
+make check     # verify the database, the Python geo stack, tests and the web build
 ```
 
 `make help` lists every command.
@@ -32,12 +33,15 @@ make check    # verify the database, the Python geo stack, tests and the web bui
 | Path | Contents |
 |---|---|
 | `pipeline/` | Python data pipeline (uv-managed) |
-| `db/` | SQL: `init/` runs on first database start, `migrations/` from Stage 3 |
+| `db/` | SQL: `init/` runs on first database start, `migrations/` in order via `make migrate` |
 | `data/curated/` | Hand-researched species content (committed) |
 | `data/raw`, `interim`, `build` | Downloads and generated files (git-ignored; some sources forbid redistribution) |
 | `web/` | Astro static site |
-| `docs/` | Plan, architecture, decisions, learning guides, implementation log |
 
 ## Data and licensing
 
-Data sources and their licences are listed in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Raw datasets are never committed.
+Every dataset's version, licence, citation and checksum is in [pipeline/sources.yaml](pipeline/sources.yaml). Raw datasets are never committed.
+
+- **Ecoregions:** RESOLVE Ecoregions 2017, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dinerstein et al. (2017), *BioScience* 67(6): 534–545.
+- **Plant distribution units:** WGSRPD, 2nd edition (TDWG). Brummitt (2001).
+- **Basemap:** made with Natural Earth.

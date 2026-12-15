@@ -1,0 +1,29 @@
+import os
+
+import psycopg
+import pytest
+
+
+@pytest.fixture
+def db():
+    """A connection whose changes are always rolled back. Skips if PostGIS is unavailable."""
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        pytest.skip("DATABASE_URL not set")
+    try:
+        conn = psycopg.connect(url, connect_timeout=2)
+    except psycopg.OperationalError:
+        pytest.skip("PostGIS not reachable (run `make db-up`)")
+    yield conn
+    conn.rollback()
+    conn.close()
+
+
+@pytest.fixture
+def ref_db(db):
+    """Like `db`, but also needs the reference geography."""
+    if db.execute("SELECT to_regclass('ref.ne_admin0_lines')").fetchone()[0] is None:
+        pytest.skip("Schema missing (run `make reference`)")
+    if not db.execute("SELECT EXISTS (SELECT FROM ref.ne_admin0_lines)").fetchone()[0]:
+        pytest.skip("Reference geography not loaded (run `make reference`)")
+    return db
