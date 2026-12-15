@@ -9,7 +9,7 @@ import pytest
 from psycopg import errors, sql
 
 from flora_pipeline.curate.load import CurationError, load_reference, load_species, read_curated
-from flora_pipeline.curate.models import Coverage, Topic
+from flora_pipeline.curate.models import Coverage, Species, Topic
 from flora_pipeline.db import MIGRATIONS_DIR, migrate
 from flora_pipeline.ingest.reference import LAYERS, promote
 
@@ -26,8 +26,15 @@ def plants(ref_db):
     curated = read_curated(FIXTURES)
     for reference in curated.bibliography:
         load_reference(ref_db, reference)
-    ids = {s.taxon.slug: load_species(ref_db, s) for s in curated.species}
-    ref_db.plants = {s.taxon.slug: s for s in curated.species}
+    ids = {}
+    for plant in curated.plants:  # normally the WCVP import creates these rows
+        ids[plant.slug] = ref_db.execute(
+            "INSERT INTO taxon (slug, accepted_name, rank, family, genus, wcvp_id, source_id) "
+            "SELECT %s, %s, 'species', 'Exemplaceae', 'Exempla', %s, id FROM source "
+            "WHERE key = 'example-flora' RETURNING id",
+            (plant.slug, plant.slug.replace("-", " ").capitalize(), plant.wcvp_id),
+        ).fetchone()[0]
+        load_species(ref_db, plant.slug, curated.species.get(plant.slug, Species()))
     return ids
 
 
@@ -203,27 +210,34 @@ def test_reloading_changes_nothing_and_spares_imported_rows(ref_db, plants):
         }
 
     before = counts()
-    again = load_species(ref_db, ref_db.plants["exempla-abundans"])
-    assert again == plants["exempla-abundans"]
+    load_species(ref_db, "exempla-abundans", read_curated(FIXTURES).species["exempla-abundans"])
     assert counts() == before
 
 
 def test_coverage_that_contradicts_imported_rows_is_refused(ref_db, plants):
     cite(ref_db, add_assertion(ref_db, plants["exempla-ignota"], origin="ingested"))
-    species = ref_db.plants["exempla-ignota"].model_copy(
-        update={
-            "coverage": [
-                Coverage(
-                    topic="habitat",
-                    outcome="nothing_found",
-                    reviewed_on="2026-01-01",
-                    sources_searched=["somewhere"],
-                )
-            ]
-        }
+    species = Species(
+        coverage=[
+            Coverage(
+                topic="habitat",
+                outcome="nothing_found",
+                reviewed_on="2026-01-01",
+                sources_searched=["somewhere"],
+            )
+        ]
     )
     with pytest.raises(CurationError, match="contradicts the database: habitat"):
-        load_species(ref_db, species)
+        load_species(ref_db, "exempla-ignota", species)
+
+
+def test_removing_a_research_file_clears_what_it_said(ref_db, plants):
+    load_species(ref_db, "exempla-abundans", Species())
+    assert status(ref_db, plants["exempla-abundans"], "characteristics") == ("not_researched", None)
+
+
+def test_unimported_plant_is_explained(ref_db):
+    with pytest.raises(CurationError, match="exempla-nova: not in the database yet"):
+        load_species(ref_db, "exempla-nova", Species())
 
 
 def test_python_and_database_agree_on_topics(ref_db):
@@ -245,7 +259,8 @@ def test_reference_reload_updates_units_in_place(ref_db, plants):
     source_id = ref_db.execute("SELECT source_id FROM ref.wgsrpd_l3 LIMIT 1").fetchone()[0]
     assert promote(ref_db, layer, source_id)[0] == 369
     name = ref_db.execute(
-        "SELECT level3_nam FROM distribution JOIN ref.wgsrpd_l3 USING (level3_cod)"
+        "SELECT level3_nam FROM distribution JOIN ref.wgsrpd_l3 USING (level3_cod) "
+        "WHERE level3_cod = 'BAL'"
     ).fetchone()[0]
     assert name == "Renamed"
 

@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 3 of 12 complete (evidence-driven data model). Next: the first real species.
+**Status:** Stage 4 of 12 in progress. The first three plants have names, identifiers and native ranges; researched profiles are next.
 
 ## Architecture in one picture
 
@@ -23,10 +23,20 @@ Requirements: Docker, [uv](https://docs.astral.sh/uv/), [fnm](https://github.com
 make setup     # install Python + Node dependencies (creates .env)
 make db-up     # start PostGIS on localhost:5433
 make reference # download and load the reference geography (~160 MB, first run takes several minutes)
+make species   # import the listed plants from Kew's checklist (~84 MB, first run only)
 make check     # verify the database, the Python geo stack, tests and the web build
 ```
 
 `make help` lists every command.
+
+## Adding a plant
+
+```bash
+make add-plant NAME="Coffea canephora"   # looks up and cross-checks its identifiers
+make species                             # imports its names and range
+```
+
+Each plant is one line in `data/curated/plants.yaml`. It gets its own research file only when there is something to add by hand. Until then, the atlas says it hasn't been researched yet.
 
 ## Repository layout
 
@@ -44,4 +54,5 @@ Every dataset's version, licence, citation and checksum is in [pipeline/sources.
 
 - **Ecoregions:** RESOLVE Ecoregions 2017, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dinerstein et al. (2017), *BioScience* 67(6): 534–545.
 - **Plant distribution units:** WGSRPD, 2nd edition (TDWG). Brummitt (2001).
+- **Names and ranges:** World Checklist of Vascular Plants, version 16, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Govaerts, R. (ed.) (2026), Royal Botanic Gardens, Kew. <https://doi.org/10.34885/egs6-cp24>
 - **Basemap:** made with Natural Earth.

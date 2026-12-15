@@ -27,3 +27,13 @@ def ref_db(db):
     if not db.execute("SELECT EXISTS (SELECT FROM ref.ne_admin0_lines)").fetchone()[0]:
         pytest.skip("Reference geography not loaded (run `make reference`)")
     return db
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    """On GitHub everything is set up, so a skipped test means something broke."""
+    report = yield
+    if report.skipped and os.environ.get("CI"):
+        report.outcome = "failed"
+        report.longrepr = f"skipped in CI: {report.longrepr}"
+    return report

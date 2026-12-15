@@ -72,18 +72,13 @@ class Reference(Model):
 # --- Species --------------------------------------------------------------------------------
 
 
-class Taxon(Model):
-    slug: Annotated[str, Field(pattern=r"^[a-z]+(-[a-z]+)+$")]
-    accepted_name: Text
-    authorship: Text | None = None
-    rank: Text = "species"
-    family: Text
-    genus: Text
-    wcvp_id: Text | None = None
-    ipni_id: Text | None = None
-    gbif_taxon_key: int | None = None
-    wikidata_qid: Annotated[str, Field(pattern=r"^Q\d+$")] | None = None
-    source: Text
+class Plant(Model):
+    """One line of plants.yaml: which plant we mean. WCVP supplies its name, family and range."""
+
+    slug: Annotated[str, Field(pattern=r"^[a-z]+(-[a-z]+)+$")]  # used in web links: never change it
+    wcvp_id: Annotated[str, Field(pattern=r"^\d+$")]
+    gbif: int | None = None
+    wikidata: Annotated[str, Field(pattern=r"^Q\d+$")] | None = None
 
 
 class Name(Model):
@@ -215,8 +210,13 @@ class Coverage(Model):
     note: Text | None = None
 
 
+# Topics the WCVP import can fill, which this file alone cannot see.
+IMPORTED_TOPICS = {"native_range", "present_distribution", "characteristics", "habitat"}
+
+
 class Species(Model):
-    taxon: Taxon
+    """Hand research about one plant. The file name says which: <slug>.yaml."""
+
     names: list[Name] = []
     claims: list[Claim] = []
     interactions: list[Interaction] = []
@@ -236,11 +236,9 @@ class Species(Model):
         ]
 
     def cited_sources(self) -> set[str]:
-        return (
-            {self.taxon.source}
-            | {x.source for x in (*self.names, *self.illustrations)}
-            | {c.source for a in self.assertions() for c in a.citations}
-        )
+        return {x.source for x in (*self.names, *self.illustrations)} | {
+            c.source for a in self.assertions() for c in a.citations
+        }
 
     @model_validator(mode="after")
     def _coverage_agrees_with_content(self) -> Self:
@@ -256,8 +254,6 @@ class Species(Model):
                 raise ValueError(
                     f"coverage says nothing was found on {c.topic}, but content exists"
                 )
-            # Distribution topics are normally filled by the WCVP import, not by this file.
-            imported = c.topic in {"native_range", "present_distribution"}
-            if c.outcome != "nothing_found" and c.topic not in present and not imported:
+            if c.outcome != "nothing_found" and c.topic not in present | IMPORTED_TOPICS:
                 raise ValueError(f"coverage says {c.topic} is {c.outcome}, but there is no content")
         return self

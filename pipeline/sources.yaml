@@ -101,3 +101,21 @@
     - name: ne_10m_admin_0_boundary_lines_land.zip
       url: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_boundary_lines_land.zip
       sha256: 16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe
+
+- key: wcvp
+  title: World Checklist of Vascular Plants
+  publisher: Royal Botanic Gardens, Kew
+  url: https://doi.org/10.34885/egs6-cp24
+  version: "16 (2026-06-04)"
+  license: CC-BY-3.0
+  license_url: https://creativecommons.org/licenses/by/3.0/
+  citation: >-
+    Govaerts, R. (ed.) (2026) WCVP: World Checklist of Vascular Plants. Facilitated by the
+    Royal Botanic Gardens, Kew. https://doi.org/10.34885/egs6-cp24
+  notes: >-
+    The URL always serves the newest version, so a checksum error usually means Kew released
+    one. Review it before updating. Earlier versions move to the Archive folder beside it.
+  files:
+    - name: wcvp.zip
+      url: https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+      sha256: d32ea2b3a85e489b14e83bcc9eae7274532e1d113753f7be290d4b2dfde573fa

@@ -1,11 +1,4 @@
 # A fictional, well-documented plant.
-taxon:
-  slug: exempla-abundans
-  accepted_name: Exempla abundans
-  family: Exemplaceae
-  genus: Exempla
-  source: example-flora
-
 names:
   - {name: abundant example, kind: common, language: en, source: example-flora}
   - {name: rikelig eksempel, kind: common, language: "no", source: example-flora}

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import geopandas as gpd
@@ -19,7 +19,7 @@ import sqlalchemy
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
-from flora_pipeline.db import database_url
+from flora_pipeline.db import database_url, upsert
 from flora_pipeline.ingest.download import Source, fetch_source, load_manifest
 
 
@@ -105,21 +105,13 @@ def stage(paths: list[Path], layer: Layer, engine: sqlalchemy.Engine) -> None:
 
 
 def upsert_source(conn: psycopg.Connection, source: Source, retrieved_at: datetime) -> int:
-    values = asdict(source)
-    values["files"] = Jsonb(values["files"])
-    values["retrieved_at"] = retrieved_at
-    names = list(values)
-    query = sql.SQL(
-        "INSERT INTO source ({cols}) VALUES ({vals}) "
-        "ON CONFLICT (key) DO UPDATE SET {sets}, loaded_at = now() RETURNING id"
-    ).format(
-        cols=sql.SQL(", ").join(map(sql.Identifier, names)),
-        vals=sql.SQL(", ").join(map(sql.Placeholder, names)),
-        sets=sql.SQL(", ").join(
-            sql.SQL("{0} = EXCLUDED.{0}").format(sql.Identifier(n)) for n in names
-        ),
-    )
-    return conn.execute(query, values).fetchone()[0]
+    row = asdict(source)
+    row |= {
+        "files": Jsonb(row["files"]),
+        "retrieved_at": retrieved_at,
+        "loaded_at": datetime.now(UTC),
+    }
+    return upsert(conn, "source", "key", row)
 
 
 def promote(conn: psycopg.Connection, layer: Layer, source_id: int) -> tuple[int, int]:

@@ -1,0 +1,8 @@
+# Every plant in the atlas, one line each. Add one with:  make add-plant NAME="Genus species"
+#
+# WCVP supplies the name, family, synonyms and range from `wcvp_id`. A plant needs its own
+# <slug>.yaml file only once there is hand research to record. Slugs are used in web links,
+# so keep them even if the plant is later renamed.
+- {slug: coffea-arabica, wcvp_id: "45400", gbif: 2895345, wikidata: Q47685}
+- {slug: welwitschia-mirabilis, wcvp_id: "339841", gbif: 5275521, wikidata: Q156926}
+- {slug: lysimachia-minoricensis, wcvp_id: "2492948", gbif: 4007266, wikidata: Q5492398}

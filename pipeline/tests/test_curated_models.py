@@ -31,11 +31,8 @@ def edit(directory: Path, name: str, old: str, new: str) -> None:
 
 def test_fixtures_are_valid(curated):
     result = read_curated(curated)
-    assert {s.taxon.slug for s in result.species} == {
-        "exempla-abundans",
-        "exempla-pauca",
-        "exempla-ignota",
-    }
+    assert len(result.plants) == 3
+    assert set(result.species) == {"exempla-abundans", "exempla-pauca"}  # ignota needs no file
 
 
 @pytest.mark.parametrize(
@@ -98,11 +95,18 @@ def test_fixtures_are_valid(curated):
             id="claimed content missing",
         ),
         pytest.param(
-            "exempla-pauca",
+            "plants",
             "slug: exempla-pauca",
             "slug: exempla-alia",
-            r"must match the file",
-            id="slug differs from file",
+            r"exempla-pauca\.yaml: no plant has the slug 'exempla-pauca'",
+            id="file for an unlisted plant",
+        ),
+        pytest.param(
+            "plants",
+            "900000002",
+            "900000001",
+            r"plants\.yaml: wcvp_id 900000001 is listed twice",
+            id="same plant listed twice",
         ),
     ],
 )
@@ -123,8 +127,8 @@ def test_nothing_found_cannot_sit_beside_content(curated):
 
 
 def test_all_problems_are_reported_together(curated):
-    edit(curated, "exempla-abundans", "family:", "famly:")
-    edit(curated, "exempla-pauca", "family:", "famly:")
+    edit(curated, "exempla-abundans", "claims:", "clams:")
+    edit(curated, "exempla-pauca", "coverage:", "covrage:")
     with pytest.raises(CurationError) as caught:
         read_curated(curated)
     assert "exempla-abundans.yaml" in str(caught.value)

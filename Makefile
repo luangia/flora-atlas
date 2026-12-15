@@ -11,7 +11,8 @@ PSQL := docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup env db-up db-down db-reset db-psql migrate reference reference-report \
-        validate curate curated-schema check test lint web-dev web-build
+        species add-plant crosscheck validate curate curated-schema \
+        check test lint web-dev web-build
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
@@ -45,10 +46,20 @@ reference: migrate ## Download, verify, load and repair the reference geography
 reference-report: ## Summarise loaded layers, repairs and 180-degree features
 	cd pipeline && uv run python -m flora_pipeline.ingest.report
 
-validate: ## Check curated species files (no database needed)
+species: migrate ## Import every listed plant from WCVP, then load our research
+	cd pipeline && uv run python -m flora_pipeline.ingest.wcvp
+	cd pipeline && uv run python -m flora_pipeline.curate.load
+
+add-plant: ## Look up a plant and add it to the list: make add-plant NAME="Coffea canephora"
+	cd pipeline && uv run python -m flora_pipeline.ingest.crosscheck add "$(NAME)"
+
+crosscheck: ## Ask GBIF and Wikidata whether our plant IDs agree
+	cd pipeline && uv run python -m flora_pipeline.ingest.crosscheck check
+
+validate: ## Check the plant list and research files (no database needed)
 	cd pipeline && uv run python -m flora_pipeline.curate.load --check
 
-curate: migrate ## Load curated species files into PostGIS
+curate: migrate ## Load our research files into PostGIS
 	cd pipeline && uv run python -m flora_pipeline.curate.load
 
 curated-schema: ## Regenerate the JSON Schema editors use for species files

@@ -30,13 +30,15 @@ from flora_pipeline.curate.models import (
     Distribution,
     HistoricalEvent,
     Interaction,
+    Plant,
     Reference,
     Species,
 )
-from flora_pipeline.db import REPO_ROOT, database_url
+from flora_pipeline.db import REPO_ROOT, database_url, insert, upsert
 from flora_pipeline.ingest.download import load_manifest
 
 CURATED_DIR = REPO_ROOT / "data" / "curated"
+PLANTS = "plants.yaml"
 BIBLIOGRAPHY = "bibliography.yaml"
 SCHEMA_FILE = "species.schema.json"
 
@@ -47,8 +49,9 @@ class CurationError(Exception):
 
 @dataclass(frozen=True)
 class Curated:
+    plants: list[Plant]
     bibliography: list[Reference]
-    species: list[Species]
+    species: dict[str, Species]  # by slug; plants without a file are simply not researched yet
 
 
 # --- Gate 1: files --------------------------------------------------------------------------
@@ -76,6 +79,12 @@ def read_curated(directory: Path = CURATED_DIR) -> Curated:
             problems.extend(_problems(path, exc))
         return None
 
+    plants = parse(directory / PLANTS, list[Plant])
+    for field in ("slug", "wcvp_id", "gbif", "wikidata"):
+        values = [v for p in plants or [] if (v := getattr(p, field)) is not None]
+        for value in sorted({v for v in values if values.count(v) > 1}):
+            problems.append(f"{PLANTS}: {field} {value} is listed twice")
+
     bib_path = directory / BIBLIOGRAPHY
     bibliography = (parse(bib_path, list[Reference]) if bib_path.exists() else []) or []
     datasets = set(load_manifest())
@@ -84,57 +93,27 @@ def read_curated(directory: Path = CURATED_DIR) -> Curated:
         problems.append(f"{BIBLIOGRAPHY}: key {key!r} is already used")
     known = datasets | set(keys)
 
-    species = []
+    species = {}
     for path in sorted(directory.glob("*.yaml")):
-        if path.name == BIBLIOGRAPHY or (item := parse(path, Species)) is None:
+        if path.name in {PLANTS, BIBLIOGRAPHY} or (item := parse(path, Species)) is None:
             continue
-        if item.taxon.slug != path.stem:
-            problems.append(
-                f"{path.name}: taxon.slug is {item.taxon.slug!r}; it must match the file"
-            )
+        if plants is not None and path.stem not in {p.slug for p in plants}:
+            problems.append(f"{path.name}: no plant has the slug {path.stem!r} in {PLANTS}")
         for key in sorted(item.cited_sources() - known):
             problems.append(f"{path.name}: unknown source {key!r} (add it to {BIBLIOGRAPHY})")
-        species.append(item)
+        species[path.stem] = item
 
     if problems:
         raise CurationError("\n".join(problems))
-    return Curated(bibliography, species)
+    return Curated(plants, bibliography, species)
 
 
 # --- Gate 2: database -----------------------------------------------------------------------
 
 
-def _insert(conn: psycopg.Connection, table: str, row: dict[str, Any]) -> None:
-    conn.execute(
-        sql.SQL("INSERT INTO {} ({}) VALUES ({})").format(
-            sql.Identifier(table),
-            sql.SQL(", ").join(map(sql.Identifier, row)),
-            sql.SQL(", ").join(map(sql.Placeholder, row)),
-        ),
-        row,
-    )
-
-
-def _upsert(conn: psycopg.Connection, table: str, key: str, row: dict[str, Any]) -> int:
-    """Insert a row, or update the one with the same key. Returns its id, which stays stable."""
-    query = sql.SQL(
-        "INSERT INTO {table} ({cols}) VALUES ({vals}) "
-        "ON CONFLICT ({key}) DO UPDATE SET {sets} RETURNING id"
-    ).format(
-        table=sql.Identifier(table),
-        cols=sql.SQL(", ").join(map(sql.Identifier, row)),
-        vals=sql.SQL(", ").join(map(sql.Placeholder, row)),
-        key=sql.Identifier(key),
-        sets=sql.SQL(", ").join(
-            sql.SQL("{0} = EXCLUDED.{0}").format(sql.Identifier(c)) for c in row
-        ),
-    )
-    return conn.execute(query, row).fetchone()[0]
-
-
 def load_reference(conn: psycopg.Connection, ref: Reference) -> int:
     row = ref.model_dump(exclude={"retrieved_on"}) | {"retrieved_at": ref.retrieved_on}
-    return _upsert(conn, "source", "key", row)
+    return upsert(conn, "source", "key", row)
 
 
 def _details(item: Assertion) -> tuple[str, dict[str, Any]]:
@@ -166,20 +145,20 @@ def _details(item: Assertion) -> tuple[str, dict[str, Any]]:
     return tables[type(item)], row
 
 
-def load_species(conn: psycopg.Connection, species: Species) -> int:
-    """Replace everything curated about one species. Returns its taxon id."""
+def load_species(conn: psycopg.Connection, slug: str, species: Species) -> None:
+    """Replace everything curated about one plant. An empty Species clears it."""
     with conn.transaction():
+        row = conn.execute("SELECT id FROM taxon WHERE slug = %s", (slug,)).fetchone()
+        if row is None:
+            raise CurationError(f"{slug}: not in the database yet. Run `make species`.")
+        taxon_id = row[0]
         source_ids = dict(conn.execute("SELECT key, id FROM source").fetchall())
         missing = species.cited_sources() - set(source_ids)
         if missing:
             raise CurationError(
-                f"{species.taxon.slug}: sources not in the database: {', '.join(sorted(missing))}. "
-                "If they are datasets, load them first (`make reference`)."
+                f"{slug}: sources not in the database: {', '.join(sorted(missing))}. "
+                "If they are datasets, load them first (`make reference` or `make species`)."
             )
-
-        row = species.taxon.model_dump(exclude={"source"})
-        row["source_id"] = source_ids[species.taxon.source]
-        taxon_id = _upsert(conn, "taxon", "slug", row)
 
         for table in ("assertion", "taxon_name"):
             conn.execute(
@@ -198,12 +177,12 @@ def load_species(conn: psycopg.Connection, species: Species) -> int:
         for name in species.names:
             row = name.model_dump(exclude={"source"})
             row |= owner | {"origin": "curated", "source_id": source_ids[name.source]}
-            _insert(conn, "taxon_name", row)
+            insert(conn, "taxon_name", row)
         for image in species.illustrations:
             row = image.model_dump(exclude={"source"})
-            _insert(conn, "illustration", row | owner | {"source_id": source_ids[image.source]})
+            insert(conn, "illustration", row | owner | {"source_id": source_ids[image.source]})
         for item in species.coverage:
-            _insert(conn, "coverage", item.model_dump() | owner)
+            insert(conn, "coverage", item.model_dump() | owner)
 
         for item in species.assertions():
             table, details = _details(item)
@@ -213,9 +192,9 @@ def load_species(conn: psycopg.Connection, species: Species) -> int:
                 "VALUES (%s, %s, %s, %s, %s, %s, 'curated') RETURNING id",
                 (taxon_id, table, item.topic, item.evidence, item.method, item.verified_on),
             ).fetchone()[0]
-            _insert(conn, table, details | {"assertion_id": assertion_id})
+            insert(conn, table, details | {"assertion_id": assertion_id})
             for c in item.citations:
-                _insert(
+                insert(
                     conn,
                     "citation",
                     {
@@ -233,13 +212,10 @@ def load_species(conn: psycopg.Connection, species: Species) -> int:
         ).fetchall()
         if clashes:
             topics = ", ".join(t for (t,) in clashes)
-            raise CurationError(
-                f"{species.taxon.slug}: coverage contradicts the database: {topics}"
-            )
+            raise CurationError(f"{slug}: coverage contradicts the database: {topics}")
         # Run the deferred completeness checks now, so an error names this species.
         conn.execute("SET CONSTRAINTS ALL IMMEDIATE")
         conn.execute("SET CONSTRAINTS ALL DEFERRED")
-    return taxon_id
 
 
 def species_schema() -> str:
@@ -259,15 +235,18 @@ def main() -> int:
         return 0
     try:
         curated = read_curated()
-        found = f"{len(curated.species)} species, {len(curated.bibliography)} references"
+        found = (
+            f"{len(curated.plants)} plants ({len(curated.species)} researched), "
+            f"{len(curated.bibliography)} references"
+        )
         if args.check:
             print(f"Curated files are valid: {found}")
             return 0
         with psycopg.connect(database_url(), autocommit=True) as conn, conn.transaction():
             for reference in curated.bibliography:
                 load_reference(conn, reference)
-            for species in curated.species:
-                load_species(conn, species)
+            for plant in curated.plants:
+                load_species(conn, plant.slug, curated.species.get(plant.slug, Species()))
     except CurationError as exc:
         print(f"Curated content has problems:\n{exc}", file=sys.stderr)
         return 1

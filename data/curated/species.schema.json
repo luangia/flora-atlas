@@ -813,122 +813,11 @@
       ],
       "title": "Place",
       "type": "object"
-    },
-    "Taxon": {
-      "additionalProperties": false,
-      "properties": {
-        "slug": {
-          "pattern": "^[a-z]+(-[a-z]+)+$",
-          "title": "Slug",
-          "type": "string"
-        },
-        "accepted_name": {
-          "minLength": 1,
-          "title": "Accepted Name",
-          "type": "string"
-        },
-        "authorship": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Authorship"
-        },
-        "rank": {
-          "default": "species",
-          "minLength": 1,
-          "title": "Rank",
-          "type": "string"
-        },
-        "family": {
-          "minLength": 1,
-          "title": "Family",
-          "type": "string"
-        },
-        "genus": {
-          "minLength": 1,
-          "title": "Genus",
-          "type": "string"
-        },
-        "wcvp_id": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Wcvp Id"
-        },
-        "ipni_id": {
-          "anyOf": [
-            {
-              "minLength": 1,
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Ipni Id"
-        },
-        "gbif_taxon_key": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Gbif Taxon Key"
-        },
-        "wikidata_qid": {
-          "anyOf": [
-            {
-              "pattern": "^Q\\d+$",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Wikidata Qid"
-        },
-        "source": {
-          "minLength": 1,
-          "title": "Source",
-          "type": "string"
-        }
-      },
-      "required": [
-        "slug",
-        "accepted_name",
-        "family",
-        "genus",
-        "source"
-      ],
-      "title": "Taxon",
-      "type": "object"
     }
   },
   "additionalProperties": false,
+  "description": "Hand research about one plant. The file name says which: <slug>.yaml.",
   "properties": {
-    "taxon": {
-      "$ref": "#/$defs/Taxon"
-    },
     "names": {
       "default": [],
       "items": {
@@ -994,9 +883,6 @@
       "type": "array"
     }
   },
-  "required": [
-    "taxon"
-  ],
   "title": "Species",
   "type": "object"
 }

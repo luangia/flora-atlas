@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Any
 
 import psycopg
+from psycopg import sql
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MIGRATIONS_DIR = REPO_ROOT / "db" / "migrations"
@@ -23,6 +25,34 @@ def database_url() -> str:
     if not url:
         raise RuntimeError("DATABASE_URL is not set (run through `make`, which loads .env)")
     return url
+
+
+def insert(conn: psycopg.Connection, table: str, row: dict[str, Any]) -> None:
+    conn.execute(
+        sql.SQL("INSERT INTO {} ({}) VALUES ({})").format(
+            sql.Identifier(table),
+            sql.SQL(", ").join(map(sql.Identifier, row)),
+            sql.SQL(", ").join(map(sql.Placeholder, row)),
+        ),
+        row,
+    )
+
+
+def upsert(conn: psycopg.Connection, table: str, key: str, row: dict[str, Any]) -> int:
+    """Insert a row, or update the one with the same key. Returns its id, which stays stable."""
+    query = sql.SQL(
+        "INSERT INTO {table} ({cols}) VALUES ({vals}) "
+        "ON CONFLICT ({key}) DO UPDATE SET {sets} RETURNING id"
+    ).format(
+        table=sql.Identifier(table),
+        cols=sql.SQL(", ").join(map(sql.Identifier, row)),
+        vals=sql.SQL(", ").join(map(sql.Placeholder, row)),
+        key=sql.Identifier(key),
+        sets=sql.SQL(", ").join(
+            sql.SQL("{0} = EXCLUDED.{0}").format(sql.Identifier(c)) for c in row
+        ),
+    )
+    return conn.execute(query, row).fetchone()[0]
 
 
 def migrate(conn: psycopg.Connection, directory: Path = MIGRATIONS_DIR) -> list[str]:
