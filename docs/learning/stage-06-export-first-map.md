@@ -107,7 +107,7 @@ This is what keeps the atlas scalable. Every plant uses the *same* ecoregion til
 
 **Intuition:** a plug and a socket made to one drawing.
 
-**Detail:** Python writes the files and TypeScript reads them. One Pydantic model defines the shape, gives a JSON Schema, and that generates the TypeScript types. The build also refuses files with a different format number. (Astro doesn't check types while building; see §14.)
+**Detail:** Python writes the files and TypeScript reads them. One Pydantic model defines the shape, gives a JSON Schema, and that generates the TypeScript types. Astro doesn't check types by itself, so the build runs `astro check` first (see §14).
 
 ---
 
@@ -242,7 +242,7 @@ web/package.json · Makefile · .github/workflows/check.yml · .gitignore
 
 1. **Measure before choosing a zoom.** Zoom 8 gave 51 MB, twice the host's limit. Zoom 6 gives 14.6 MB, and few people will notice, because ecoregion edges are approximate anyway.
 2. **Simplification is a judgement made by eye.** The smallest file made Mallorca look like a cut gem. A little more data fixed it.
-3. **Types only help if something checks them.** Astro strips TypeScript types without checking them, so a renamed field would not stop the build by itself. The format number and the schema test cover part of this. A type checker would cover the rest.
+3. **Types only help if something checks them.** Astro strips TypeScript types without checking them, so at first a renamed field would not have stopped the build. Now the build runs `astro check` first. We proved it by renaming a field and watching the build fail.
 4. **Don't depend on the folder you start in.** The site looked for its data relative to the current folder, and failed when started from elsewhere. Asking Astro for its public folder fixed it.
 5. **Check your instrument.** The map first looked blank because the hidden browser pane had paused drawing, not because the code was broken.
 6. **A box around a shape can be wrong.** Around Fiji, a simple box spans the whole world. Measuring longitudes from 0 to 360 as well, and keeping the narrower box, fixes it.
