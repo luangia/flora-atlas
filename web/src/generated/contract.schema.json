@@ -1,0 +1,473 @@
+{
+  "$defs": {
+    "Atlas": {
+      "additionalProperties": false,
+      "description": "Everything shared by all plants.",
+      "properties": {
+        "format": {
+          "const": 1,
+          "default": 1,
+          "title": "Format",
+          "type": "integer"
+        },
+        "plants": {
+          "items": {
+            "$ref": "#/$defs/PlantSummary"
+          },
+          "title": "Plants",
+          "type": "array"
+        },
+        "map_sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Map Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "plants",
+        "map_sources"
+      ],
+      "title": "Atlas",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Locator"
+        },
+        "stance": {
+          "enum": [
+            "supports",
+            "contradicts"
+          ],
+          "title": "Stance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "locator",
+        "stance"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CommonName": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "language": {
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "language"
+      ],
+      "title": "CommonName",
+      "type": "object"
+    },
+    "Plant": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": 1,
+          "default": 1,
+          "title": "Format",
+          "type": "integer"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "authorship": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Authorship"
+        },
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "common_names": {
+          "items": {
+            "$ref": "#/$defs/CommonName"
+          },
+          "title": "Common Names",
+          "type": "array"
+        },
+        "synonyms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms",
+          "type": "array"
+        },
+        "precision": {
+          "enum": [
+            "narrowed",
+            "single",
+            "broad",
+            "unknown"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/Region"
+          },
+          "title": "Regions",
+          "type": "array"
+        },
+        "recorded_units": {
+          "items": {
+            "$ref": "#/$defs/RecordedUnit"
+          },
+          "title": "Recorded Units",
+          "type": "array"
+        },
+        "recorded_area_km2": {
+          "title": "Recorded Area Km2",
+          "type": "integer"
+        },
+        "bounds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Bounds",
+          "type": "array"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "title": "Statements",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "slug",
+        "name",
+        "authorship",
+        "family",
+        "common_names",
+        "synonyms",
+        "precision",
+        "regions",
+        "recorded_units",
+        "recorded_area_km2",
+        "bounds",
+        "statements",
+        "sources"
+      ],
+      "title": "Plant",
+      "type": "object"
+    },
+    "PlantSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "common_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Common Name"
+        },
+        "family": {
+          "title": "Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "common_name",
+        "family"
+      ],
+      "title": "PlantSummary",
+      "type": "object"
+    },
+    "RecordedUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "extinct": {
+          "title": "Extinct",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "extinct"
+      ],
+      "title": "RecordedUnit",
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "description": "An ecoregion that research says the plant grows in.",
+      "properties": {
+        "eco_id": {
+          "title": "Eco Id",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "biome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Biome"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note"
+        },
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "eco_id",
+        "name",
+        "biome",
+        "note",
+        "evidence",
+        "method",
+        "citations"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "License"
+        },
+        "license_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "License Url"
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "citation",
+        "url",
+        "license",
+        "license_url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "description": "Something a source supports. Nothing unverified is ever exported.",
+      "properties": {
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "topic_label": {
+          "title": "Topic Label",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic",
+        "topic_label",
+        "statement",
+        "evidence",
+        "method",
+        "citations"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Wrapper so that one schema holds every file's shape.",
+  "properties": {
+    "atlas": {
+      "$ref": "#/$defs/Atlas"
+    },
+    "plant": {
+      "$ref": "#/$defs/Plant"
+    }
+  },
+  "required": [
+    "atlas",
+    "plant"
+  ],
+  "title": "Contract",
+  "type": "object"
+}

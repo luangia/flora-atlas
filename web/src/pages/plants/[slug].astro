@@ -1,0 +1,103 @@
+---
+import Evidence from '../../components/Evidence.astro';
+import Page from '../../layouts/Page.astro';
+import type { MapPlant } from '../../lib/map-style';
+import { allSources, atlas, plant } from '../../lib/plants';
+
+export const getStaticPaths = () => atlas().plants.map(({ slug }) => ({ params: { slug } }));
+
+const p = plant(Astro.params.slug);
+const sources = allSources(p);
+const eco = (uncertain: boolean) =>
+	p.regions.filter((r) => (r.evidence === 'uncertain') === uncertain).map((r) => r.eco_id);
+const onMap: MapPlant = {
+	slug: p.slug,
+	supported: eco(false),
+	uncertain: eco(true),
+	bounds: p.bounds,
+};
+const researched = p.regions.length > 0;
+const extinct = p.recorded_units.length > 0 && p.recorded_units.every((u) => u.extinct);
+const topics = [...new Set(p.statements.map((s) => s.topic_label))];
+const area = p.recorded_area_km2.toLocaleString('en');
+---
+
+<Page title={`${p.name} · Flora Atlas`}>
+	<a href={import.meta.env.BASE_URL}>Flora Atlas</a>
+	<h1><i>{p.name}</i> <small class="quiet">{p.authorship}</small></h1>
+	<p class="quiet">{[...p.common_names.map((n) => n.name), p.family].join(' · ')}</p>
+
+	<figure>
+		<div id="map" data-plant={JSON.stringify(onMap)} role="region" aria-label={`Map of ${p.name}`}></div>
+		<p class="map-failed">The map can't be drawn in this browser. Everything it shows is described below.</p>
+		<div class="legend">
+			{onMap.supported.length > 0 && <span class="supported">Natural regions where it grows</span>}
+			{onMap.uncertain.length > 0 && <span class="uncertain">Natural regions where it may grow (uncertain)</span>}
+			<span class="recorded">{extinct ? 'It was recorded somewhere within this area' : 'Recorded somewhere within this area'}</span>
+		</div>
+		<div class="controls">
+			<label><input type="checkbox" data-switch="range" checked={!researched} autocomplete="off" /> Recorded area</label>
+			<label><input type="checkbox" data-switch="borders" checked={!researched} autocomplete="off" /> Today's country borders</label>
+		</div>
+		<figcaption class="quiet">
+			{researched
+				? 'A shaded region is one the plant grows in. It does not grow everywhere inside it.'
+				: 'Nobody has matched this plant to natural regions for the atlas yet, so the map shows the area botanists recorded it in. Dashed lines are today\'s country borders, for orientation only. Dotted ones are disputed.'}
+		</figcaption>
+	</figure>
+
+	{researched && (
+		<section>
+			<h2>Natural regions</h2>
+			<ul class="facts">
+				{p.regions.map((r) => (
+					<li>
+						<b>{r.name}</b>{r.biome && <span class="quiet"> · {r.biome}</span>}<br />
+						{r.note} <Evidence item={r} sources={sources} />
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+
+	<section>
+		<h2>Recorded area</h2>
+		<p>
+			Kew's checklist records it as native {extinct && 'but now extinct '}in these botanical recording units:
+			{p.recorded_units.map((u) => u.name).join(', ')} ({area} km² in all). Units follow a botanical standard, and
+			often a country's outline. A record means "somewhere in here", not "everywhere".
+		</p>
+	</section>
+
+	{topics.map((topic) => (
+		<section>
+			<h2>{topic}</h2>
+			<ul class="facts">
+				{p.statements.filter((s) => s.topic_label === topic).map((s) => (
+					<li>{s.statement} <Evidence item={s} sources={sources} /></li>
+				))}
+			</ul>
+		</section>
+	))}
+
+	<section id="sources">
+		<h2>Sources</h2>
+		<ol class="sources">
+			{sources.map((s) => (
+				<li id={`source-${s.key}`}>
+					{s.title}. <span class="quiet">{s.citation}</span>
+					{s.url && <a href={s.url}>Open</a>}
+					{s.license && <>· {s.license_url ? <a href={s.license_url}>{s.license}</a> : s.license}</>}
+				</li>
+			))}
+		</ol>
+		<p class="quiet">
+			We merged, simplified and recoloured the map data. Coastlines come from a different dataset than
+			recorded areas, so their edges don't match exactly.
+		</p>
+	</section>
+</Page>
+
+<script>
+	import '../../scripts/plant-map';
+</script>

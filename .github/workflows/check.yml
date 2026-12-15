@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  pipeline:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -29,13 +29,10 @@ jobs:
           key: raw-${{ hashFiles('pipeline/sources.yaml') }}
       - run: make db-up
       - run: make reference species
+      - run: sudo apt-get update && sudo apt-get install -y tippecanoe
+      - run: make export
       - run: make test
-
-  web:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
+      # The website is built from the files exported above.
       - uses: pnpm/action-setup@v4
         with:
           package_json_file: web/package.json
@@ -45,6 +42,11 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+        working-directory: web
+      # Fails if the TypeScript types were not regenerated after the contract changed.
+      - run: pnpm types && git diff --exit-code src/generated
+        working-directory: web
+      - run: node --test tests/*.test.ts
         working-directory: web
       - run: pnpm build
         working-directory: web

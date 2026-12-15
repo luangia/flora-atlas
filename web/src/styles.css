@@ -1,0 +1,47 @@
+/* Plain and readable for now. The real design is Stage 9. */
+:root {
+	--paper: #faf6ec;
+	--ink: #33302a;
+	--quiet: #6b6459;
+	--rule: #d8cfba;
+	--green: #4f6f52;
+	--clay: #a9623f;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: 1rem/1.55 system-ui, sans-serif;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.2; }
+h1 { margin: 0.5rem 0 0; font-size: 2.2rem; }
+h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--rule); }
+a { color: var(--green); }
+.quiet { color: var(--quiet); }
+figure { margin: 1.5rem 0; }
+#map { height: min(32rem, 70vh); border: 1px solid var(--rule); background: var(--paper); }
+.map-failed { display: none; }
+[data-state='failed'] #map, [data-state='failed'] .controls { display: none; }
+[data-state='failed'] .map-failed { display: block; }
+.legend, .controls { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin: 0.6rem 0; font-size: 0.9rem; }
+.legend span::before {
+	content: '';
+	display: inline-block;
+	width: 1.1em;
+	height: 0.8em;
+	margin-right: 0.4em;
+	border: 1px solid var(--swatch-line);
+	background: var(--swatch);
+}
+.supported { --swatch: rgb(79 111 82 / 0.65); --swatch-line: #3b5540; }
+.uncertain { --swatch: rgb(79 111 82 / 0.25); --swatch-line: #3b5540; }
+.recorded { --swatch: rgb(169 98 63 / 0.22); --swatch-line: var(--clay); }
+.controls label { padding: 0.3rem 0; }
+.evidence { font-size: 0.85rem; color: var(--clay); }
+.facts { padding-left: 1.2rem; }
+.facts li { margin: 0.6rem 0; }
+.sources li { margin: 0.5rem 0; overflow-wrap: anywhere; }
+/* The legend lists only what is drawn. */
+figure:not(:has([data-switch='range']:checked)) .recorded { display: none; }

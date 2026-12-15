@@ -2,6 +2,7 @@
 .DS_Store
 .vscode/
 .idea/
+.claude/
 
 # --- Secrets & local config ---
 .env
@@ -33,3 +34,4 @@ __pycache__/
 node_modules/
 web/dist/
 web/.astro/
+web/public/atlas/

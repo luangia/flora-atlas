@@ -11,8 +11,8 @@ PSQL := docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup env db-up db-down db-reset db-psql migrate reference reference-report \
-        species add-plant crosscheck ranges validate curate curated-schema \
-        check test lint web-dev web-build
+        species add-plant crosscheck ranges export export-schema validate curate curated-schema \
+        check test lint web-dev web-test web-build
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
@@ -60,6 +60,14 @@ crosscheck: ## Ask GBIF and Wikidata whether our plant IDs agree
 ranges: ## Show which ecoregions each plant's recorded range covers
 	cd pipeline && uv run python -m flora_pipeline.analyse.ranges
 
+export: ## Write the files the website reads: plants and map tiles
+	cd pipeline && uv run python -m flora_pipeline.export.plants
+	cd pipeline && uv run python -m flora_pipeline.export.tiles
+
+export-schema: ## Regenerate the contract between pipeline and website
+	cd pipeline && uv run python -m flora_pipeline.export.plants --write-schema
+	cd web && $(NODE) pnpm types
+
 validate: ## Check the plant list and research files (no database needed)
 	cd pipeline && uv run python -m flora_pipeline.curate.load --check
 
@@ -78,6 +86,9 @@ lint: ## Lint and format-check pipeline code
 web-dev: ## Start the website dev server
 	cd web && $(NODE) pnpm dev
 
+web-test: ## Test the website code
+	cd web && $(NODE) node --test tests/*.test.ts
+
 web-build: ## Build the static website into web/dist
 	cd web && $(NODE) pnpm build
 
@@ -88,8 +99,11 @@ check: ## Prove the whole environment works (DB, Python, tests, web build)
 	@cd pipeline && uv run python -m flora_pipeline.check
 	@echo "== Curated files =="
 	@$(MAKE) --no-print-directory validate
+	@echo "== Export =="
+	@$(MAKE) --no-print-directory export
 	@echo "== Tests & lint =="
 	@$(MAKE) --no-print-directory test lint
-	@echo "== Web build =="
+	@echo "== Website =="
+	@$(MAKE) --no-print-directory web-test
 	@$(MAKE) --no-print-directory web-build
 	@echo "\nAll checks passed."

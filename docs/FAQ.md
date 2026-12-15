@@ -44,7 +44,16 @@ In an equal-area projection (EPSG:6933). Web Mercator would make the northern ta
 **What was the strangest bug?**
 Magadan, in Russia, measured 8.5 million km² instead of 1.2. Its outline passed the 180° line by about a metre, and the projection wrapped it around the world.
 
+**Why do some maps show country borders and others don't?**
+If research tells us which natural regions a plant lives in, those lead and borders are off. If not, we show the area it was recorded in, with faint dashed borders so you can tell where it is. A switch turns borders on or off for any plant. Dotted lines are disputed.
+
+**Why is it a globe?**
+Flat web maps stretch land near the poles. A globe doesn't.
+
 ## Engineering
+
+**How does the map work without a map server?**
+All the shapes sit in one 15 MB file. The browser asks for only the small pieces it needs (PMTiles and HTTP range requests). Every plant shares that file, and its page just says which regions to colour.
 
 **Why a database if the site is static?**
 PostGIS does the heavy spatial work once, at build time. Visitors only download finished files, so hosting is cheap and simple. (ADR-001)

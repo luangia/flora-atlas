@@ -1,19 +1,19 @@
 ---
-// Stage 1 placeholder. The real atlas pages arrive in Stage 6 (first map) and Stage 9 (profiles).
+import Page from '../layouts/Page.astro';
+import { atlas } from '../lib/plants';
+
+const base = import.meta.env.BASE_URL;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Flora Atlas</title>
-	</head>
-	<body>
-		<main>
-			<h1>Flora Atlas</h1>
-			<p>Every plant has a place. Every plant has a story. Not every story is fully documented.</p>
-			<p><small>Under construction — Stage 1 scaffold.</small></p>
-		</main>
-	</body>
-</html>
+<Page title="Flora Atlas">
+	<h1>Flora Atlas</h1>
+	<p>Every plant has a place. Every plant has a story. Not every story is fully documented.</p>
+	<ul class="facts">
+		{atlas().plants.map((p) => (
+			<li>
+				<a href={`${base}plants/${p.slug}/`}><i>{p.name}</i></a>
+				<span class="quiet">{[p.common_name, p.family].filter(Boolean).join(' · ')}</span>
+			</li>
+		))}
+	</ul>
+</Page>

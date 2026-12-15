@@ -1,0 +1,26 @@
+---
+// How well a statement is supported, how it was worked out, and by whom.
+import type { Region, Source, Statement } from '../generated/contract';
+
+interface Props {
+	item: Statement | Region;
+	sources: Source[];
+}
+const { item, sources } = Astro.props;
+const number = (key: string) => sources.findIndex((s) => s.key === key) + 1;
+---
+
+<span class="evidence">
+	{item.evidence}
+	{item.citations.map((c) => (
+		<a href={`#source-${c.source}`} title={c.locator ?? undefined}>
+			[{number(c.source)}{c.stance === 'contradicts' && ', disagrees'}]
+		</a>
+	))}
+</span>
+{item.method && (
+	<details class="quiet">
+		<summary>How this was worked out</summary>
+		{item.method}
+	</details>
+)}

@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 5 of 12 complete. Three plants have sourced names, ranges and natural regions. Next: the first map.
+**Status:** Stage 6 of 12 complete. Three plants have pages with a map of their natural regions. Next: observation records.
 
 ## Architecture in one picture
 
@@ -25,6 +25,8 @@ make db-up     # start PostGIS on localhost:5433
 make reference # download and load the reference geography and compare it (~160 MB, first run takes several minutes)
 make species   # import the listed plants from Kew's checklist (~84 MB, first run only)
 make ranges    # show which ecoregions each plant's recorded range covers
+make export    # write the website's files (needs tippecanoe: brew install tippecanoe)
+make web-dev   # open the site at http://localhost:4321
 make check     # verify the database, the Python geo stack, tests and the web build
 ```
 
