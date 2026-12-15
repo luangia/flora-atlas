@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 6 of 12 complete. Three plants have pages with a map of their natural regions. Next: observation records.
+**Status:** Stage 6 complete. Three plants have pages with a map of their natural regions. Next: the design and full profile pages.
 
 ## Architecture in one picture
 
