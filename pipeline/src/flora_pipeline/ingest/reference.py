@@ -155,20 +155,33 @@ def promote(conn: psycopg.Connection, layer: Layer, source_id: int) -> tuple[int
         )
     ).rowcount
 
-    conn.execute(sql.SQL("DELETE FROM {}").format(ref))
+    # Update in place, then remove rows the source no longer has. Species distributions point
+    # at these rows, so PostgreSQL refuses to remove one that is still in use.
+    key_expr = sql.SQL(layer.columns[layer.key])
+    columns = [*layer.columns, "source_id", "geom"]
     loaded = conn.execute(
         sql.SQL(
-            "INSERT INTO {ref} ({cols}, source_id, geom) "
+            "INSERT INTO {ref} ({cols}) "
             "SELECT {exprs}, {source_id}, ST_Multi(COALESCE(r.geom, s.geom)) "
-            "FROM {staging} s LEFT JOIN repaired r USING (sid)"
+            "FROM {staging} s LEFT JOIN repaired r USING (sid) "
+            "ON CONFLICT ({key}) DO UPDATE SET {sets}"
         ).format(
             ref=ref,
-            cols=sql.SQL(", ").join(map(sql.Identifier, layer.columns)),
+            cols=sql.SQL(", ").join(map(sql.Identifier, columns)),
             exprs=sql.SQL(", ").join(map(sql.SQL, layer.columns.values())),
             source_id=sql.Literal(source_id),
             staging=staging,
+            key=sql.Identifier(layer.key),
+            sets=sql.SQL(", ").join(
+                sql.SQL("{0} = EXCLUDED.{0}").format(sql.Identifier(c)) for c in columns
+            ),
         )
     ).rowcount
+    conn.execute(
+        sql.SQL("DELETE FROM {} WHERE {} NOT IN (SELECT {} FROM {})").format(
+            ref, sql.Identifier(layer.key), key_expr, staging
+        )
+    )
     conn.execute("DROP TABLE repaired")
     conn.execute(sql.SQL("DROP TABLE {}").format(staging))
     return loaded, repairs

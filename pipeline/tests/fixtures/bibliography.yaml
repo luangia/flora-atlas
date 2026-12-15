@@ -1,0 +1,15 @@
+# Fictional references for fictional plants. Nothing here describes a real species.
+- key: example-flora
+  kind: publication
+  title: A Flora of Nowhere
+  citation: "Example, A. (1900) A Flora of Nowhere. Imaginary Press."
+- key: example-rebuttal
+  kind: publication
+  title: Nowhere Reconsidered
+  citation: "Example, B. (1950) Nowhere Reconsidered. Imaginary Press."
+- key: example-garden-page
+  kind: webpage
+  title: Imaginary Garden plant list
+  citation: Imaginary Garden, plant list.
+  url: https://example.org/plants
+  retrieved_on: 2026-01-01

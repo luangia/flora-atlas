@@ -1,0 +1,1002 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "stance": {
+          "default": "supports",
+          "enum": [
+            "supports",
+            "contradicts"
+          ],
+          "title": "Stance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "topic": {
+          "enum": [
+            "characteristics",
+            "illustration",
+            "native_range",
+            "habitat",
+            "climate_elevation",
+            "adaptation",
+            "pollination",
+            "seed_dispersal",
+            "associated_organisms",
+            "evolution",
+            "scientific_discovery",
+            "domestication",
+            "cultivation",
+            "human_movement",
+            "present_distribution",
+            "conservation"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "topic",
+        "statement"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ConservationAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "assessor": {
+          "minLength": 1,
+          "title": "Assessor",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "global",
+            "regional",
+            "national"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "assessed_year": {
+          "title": "Assessed Year",
+          "type": "integer"
+        },
+        "criteria": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criteria"
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "assessor",
+        "category",
+        "scope",
+        "assessed_year"
+      ],
+      "title": "ConservationAssessment",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "We searched for this topic. Record it especially when nothing was found.",
+      "properties": {
+        "topic": {
+          "enum": [
+            "characteristics",
+            "illustration",
+            "native_range",
+            "habitat",
+            "climate_elevation",
+            "adaptation",
+            "pollination",
+            "seed_dispersal",
+            "associated_organisms",
+            "evolution",
+            "scientific_discovery",
+            "domestication",
+            "cultivation",
+            "human_movement",
+            "present_distribution",
+            "conservation"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "nothing_found",
+            "partial",
+            "substantial"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reviewed_on": {
+          "format": "date",
+          "title": "Reviewed On",
+          "type": "string"
+        },
+        "sources_searched": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources Searched",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "topic",
+        "outcome",
+        "reviewed_on",
+        "sources_searched"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Distribution": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "level3_cod": {
+          "minLength": 1,
+          "title": "Level3 Cod",
+          "type": "string"
+        },
+        "establishment_means": {
+          "enum": [
+            "native",
+            "introduced",
+            "uncertain"
+          ],
+          "title": "Establishment Means",
+          "type": "string"
+        },
+        "degree_of_establishment": {
+          "anyOf": [
+            {
+              "enum": [
+                "cultivated",
+                "casual",
+                "established",
+                "invasive"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Degree Of Establishment"
+        },
+        "extinct": {
+          "default": false,
+          "title": "Extinct",
+          "type": "boolean"
+        },
+        "location_doubtful": {
+          "default": false,
+          "title": "Location Doubtful",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "level3_cod",
+        "establishment_means"
+      ],
+      "title": "Distribution",
+      "type": "object"
+    },
+    "HistoricalEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "topic": {
+          "enum": [
+            "characteristics",
+            "illustration",
+            "native_range",
+            "habitat",
+            "climate_elevation",
+            "adaptation",
+            "pollination",
+            "seed_dispersal",
+            "associated_organisms",
+            "evolution",
+            "scientific_discovery",
+            "domestication",
+            "cultivation",
+            "human_movement",
+            "present_distribution",
+            "conservation"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "description",
+            "collection",
+            "domestication",
+            "cultivation",
+            "trade",
+            "introduction",
+            "naturalization",
+            "extinction_in_wild",
+            "reintroduction"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "narrative": {
+          "minLength": 1,
+          "title": "Narrative",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "place": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Place"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "topic",
+        "event_type",
+        "narrative"
+      ],
+      "title": "HistoricalEvent",
+      "type": "object"
+    },
+    "Illustration": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "plate",
+            "herbarium_specimen",
+            "photo"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "image_url": {
+          "minLength": 1,
+          "title": "Image Url",
+          "type": "string"
+        },
+        "creator": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Creator"
+        },
+        "work_title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Work Title"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "taxon_checked_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taxon Checked On"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "image_url",
+        "license",
+        "source"
+      ],
+      "title": "Illustration",
+      "type": "object"
+    },
+    "Interaction": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "enum": [
+            "documented",
+            "inferred",
+            "uncertain"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified On"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "topic": {
+          "enum": [
+            "characteristics",
+            "illustration",
+            "native_range",
+            "habitat",
+            "climate_elevation",
+            "adaptation",
+            "pollination",
+            "seed_dispersal",
+            "associated_organisms",
+            "evolution",
+            "scientific_discovery",
+            "domestication",
+            "cultivation",
+            "human_movement",
+            "present_distribution",
+            "conservation"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "interaction_type": {
+          "enum": [
+            "pollinated_by",
+            "visited_by",
+            "dispersed_by",
+            "eaten_by",
+            "symbiosis_with"
+          ],
+          "title": "Interaction Type",
+          "type": "string"
+        },
+        "partner_name": {
+          "minLength": 1,
+          "title": "Partner Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "evidence",
+        "citations",
+        "topic",
+        "interaction_type",
+        "partner_name"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    },
+    "Name": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "synonym",
+            "common"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "source"
+      ],
+      "title": "Name",
+      "type": "object"
+    },
+    "Place": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "precision_km": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision Km"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Place",
+      "type": "object"
+    },
+    "Taxon": {
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "pattern": "^[a-z]+(-[a-z]+)+$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "accepted_name": {
+          "minLength": 1,
+          "title": "Accepted Name",
+          "type": "string"
+        },
+        "authorship": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorship"
+        },
+        "rank": {
+          "default": "species",
+          "minLength": 1,
+          "title": "Rank",
+          "type": "string"
+        },
+        "family": {
+          "minLength": 1,
+          "title": "Family",
+          "type": "string"
+        },
+        "genus": {
+          "minLength": 1,
+          "title": "Genus",
+          "type": "string"
+        },
+        "wcvp_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wcvp Id"
+        },
+        "ipni_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ipni Id"
+        },
+        "gbif_taxon_key": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gbif Taxon Key"
+        },
+        "wikidata_qid": {
+          "anyOf": [
+            {
+              "pattern": "^Q\\d+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wikidata Qid"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "accepted_name",
+        "family",
+        "genus",
+        "source"
+      ],
+      "title": "Taxon",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "taxon": {
+      "$ref": "#/$defs/Taxon"
+    },
+    "names": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Name"
+      },
+      "title": "Names",
+      "type": "array"
+    },
+    "claims": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "interactions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Interaction"
+      },
+      "title": "Interactions",
+      "type": "array"
+    },
+    "distributions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Distribution"
+      },
+      "title": "Distributions",
+      "type": "array"
+    },
+    "events": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/HistoricalEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "conservation": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ConservationAssessment"
+      },
+      "title": "Conservation",
+      "type": "array"
+    },
+    "illustrations": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Illustration"
+      },
+      "title": "Illustrations",
+      "type": "array"
+    },
+    "coverage": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Coverage"
+      },
+      "title": "Coverage",
+      "type": "array"
+    }
+  },
+  "required": [
+    "taxon"
+  ],
+  "title": "Species",
+  "type": "object"
+}

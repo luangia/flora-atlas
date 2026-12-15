@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 2 of 12 complete (reference geography). Next: the evidence-driven data model.
+**Status:** Stage 3 of 12 complete (evidence-driven data model). Next: the first real species.
 
 ## Architecture in one picture
 

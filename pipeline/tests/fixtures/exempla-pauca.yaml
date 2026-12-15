@@ -1,0 +1,13 @@
+# A fictional, barely documented plant: no ecology, no history. This is a valid state.
+taxon:
+  slug: exempla-pauca
+  accepted_name: Exempla pauca
+  family: Exemplaceae
+  genus: Exempla
+  source: example-flora
+
+coverage:
+  - topic: pollination
+    outcome: nothing_found
+    reviewed_on: 2026-01-01
+    sources_searched: [A Flora of Nowhere, Nowhere Reconsidered]

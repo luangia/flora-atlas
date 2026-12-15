@@ -1,0 +1,62 @@
+# A fictional, well-documented plant.
+taxon:
+  slug: exempla-abundans
+  accepted_name: Exempla abundans
+  family: Exemplaceae
+  genus: Exempla
+  source: example-flora
+
+names:
+  - {name: abundant example, kind: common, language: en, source: example-flora}
+  - {name: rikelig eksempel, kind: common, language: "no", source: example-flora}
+  - {name: Exempla copiosa, kind: synonym, source: example-flora}
+
+claims:
+  - topic: characteristics
+    statement: A fictional shrub.
+    evidence: documented
+    verified_on: 2026-01-01
+    citations: [{source: example-flora, locator: p. 1}]
+  - topic: climate_elevation
+    statement: Grows between 100 and 200 m.
+    value: {elevation_m: [100, 200]}
+    evidence: inferred
+    method: Invented for a test.
+    verified_on: 2026-01-01
+    citations: [{source: example-flora}]
+
+interactions:
+  - topic: pollination
+    interaction_type: visited_by
+    partner_name: Apis imaginaria
+    evidence: documented
+    citations: [{source: example-flora}]   # no verified_on: still an unverified lead
+
+distributions:
+  - level3_cod: BAL
+    establishment_means: native
+    extinct: true                          # native AND extinct: both must be recordable
+    evidence: documented
+    verified_on: 2026-01-01
+    citations: [{source: example-flora}]
+
+events:
+  - topic: human_movement
+    event_type: introduction
+    narrative: A legend says a traveller carried it home.
+    date: 1690~/1700~
+    place: {name: Nowhere Harbour, lon: 4.26, lat: 39.89, precision_km: 5}
+    evidence: uncertain
+    verified_on: 2026-01-01
+    citations:
+      - {source: example-flora}
+      - {source: example-rebuttal, stance: contradicts}
+
+conservation:
+  - assessor: Imaginary Red List
+    category: EW
+    scope: global
+    assessed_year: 2020
+    evidence: documented
+    verified_on: 2026-01-01
+    citations: [{source: example-garden-page}]

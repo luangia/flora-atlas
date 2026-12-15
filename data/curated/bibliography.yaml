@@ -1,0 +1,8 @@
+# Publications and web pages cited by the species files. Datasets are in pipeline/sources.yaml.
+#
+# - key: author-year                 # cited as `source: author-year`
+#   kind: publication                # publication | webpage | image_repository
+#   title: ...
+#   citation: full reference
+#   doi: ...                         # webpages also need `url` and `retrieved_on`
+[]

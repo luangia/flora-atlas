@@ -11,7 +11,7 @@ PSQL := docker compose exec db psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup env db-up db-down db-reset db-psql migrate reference reference-report \
-        check test lint web-dev web-build
+        validate curate curated-schema check test lint web-dev web-build
 
 help: ## List available commands
 	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-17s %s\n", $$1, $$2}'
@@ -45,6 +45,15 @@ reference: migrate ## Download, verify, load and repair the reference geography
 reference-report: ## Summarise loaded layers, repairs and 180-degree features
 	cd pipeline && uv run python -m flora_pipeline.ingest.report
 
+validate: ## Check curated species files (no database needed)
+	cd pipeline && uv run python -m flora_pipeline.curate.load --check
+
+curate: migrate ## Load curated species files into PostGIS
+	cd pipeline && uv run python -m flora_pipeline.curate.load
+
+curated-schema: ## Regenerate the JSON Schema editors use for species files
+	cd pipeline && uv run python -m flora_pipeline.curate.load --write-schema
+
 test: ## Run pipeline tests
 	cd pipeline && uv run pytest
 
@@ -62,6 +71,8 @@ check: ## Prove the whole environment works (DB, Python, tests, web build)
 	@$(PSQL) -Atc "SELECT postgis_full_version();" | cut -c1-60
 	@echo "== Python geo stack + DB connection =="
 	@cd pipeline && uv run python -m flora_pipeline.check
+	@echo "== Curated files =="
+	@$(MAKE) --no-print-directory validate
 	@echo "== Tests & lint =="
 	@$(MAKE) --no-print-directory test lint
 	@echo "== Web build =="
