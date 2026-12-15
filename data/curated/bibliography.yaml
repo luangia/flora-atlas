@@ -5,4 +5,50 @@
 #   title: ...
 #   citation: full reference
 #   doi: ...                         # webpages also need `url` and `retrieved_on`
-[]
+
+- key: salojarvi-2024
+  kind: publication
+  title: >-
+    The genome and population genomics of allopolyploid Coffea arabica reveal the diversification
+    history of modern coffee cultivars
+  citation: >-
+    Salojärvi, J. et al. (2024) The genome and population genomics of allopolyploid Coffea arabica
+    reveal the diversification history of modern coffee cultivars. Nature Genetics 56(4): 721–731.
+  doi: 10.1038/s41588-024-01695-w
+
+- key: wan-2021
+  kind: publication
+  title: The Welwitschia genome reveals a unique biology underpinning extreme longevity in deserts
+  citation: >-
+    Wan, T. et al. (2021) The Welwitschia genome reveals a unique biology underpinning extreme
+    longevity in deserts. Nature Communications 12: 4247.
+  doi: 10.1038/s41467-021-24528-4
+
+- key: wiland-szymanska-2023
+  kind: publication
+  title: Does a gender of Welwitschia mirabilis plants influence their photosynthetic activity?
+  citation: >-
+    Wiland-Szymańska, J., Kazimierczak-Grygiel, E., Drapikowski, P., Borowiak, K. & Drapikowska, M.
+    (2023) Does a gender of Welwitschia mirabilis plants influence their photosynthetic activity?
+    PLOS ONE 18(9): e0291122.
+  doi: 10.1371/journal.pone.0291122
+
+- key: galicia-herbada-red-book
+  kind: webpage
+  title: Lysimachia minoricensis J.J. Rodr.
+  publisher: Ministerio para la Transición Ecológica y el Reto Demográfico (Spain)
+  citation: >-
+    Galicia Herbada, D. Lysimachia minoricensis J.J. Rodr. In: Atlas y Libro Rojo de la Flora
+    Vascular Amenazada de España (species sheet, in Spanish).
+  url: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/1060_tcm30-99431.pdf
+  retrieved_on: 2026-12-14
+
+- key: iucn-mpsg-lysimachia
+  kind: webpage
+  title: Lysimachia minoricensis
+  publisher: IUCN SSC Mediterranean Plant Specialist Group
+  citation: >-
+    IUCN SSC Mediterranean Plant Specialist Group (2017) Lysimachia minoricensis. The Top 50
+    Mediterranean Island Plants, update 2017.
+  url: https://iucn-mpsg.org/species/29
+  retrieved_on: 2026-12-14

@@ -8,13 +8,15 @@
   publisher: Biodiversity Information Standards (TDWG)
   url: https://github.com/tdwg/wgsrpd
   version: 2nd edition (commit 52da782)
-  license: "unstated (TDWG standard)"
-  license_url: null
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
   citation: >-
     Brummitt, R.K. (2001) World Geographical Scheme for Recording Plant Distributions,
     Edition 2. Hunt Institute for Botanical Documentation, Pittsburgh.
   notes: >-
-    The repository has no licence file. Units are bounded by political borders or coastlines,
+    Licence from the standard's page (https://www.tdwg.org/standards/wgsrpd/) and TDWG's Terms of
+    Use, which cover its website "unless otherwise stated". That page links to this repository,
+    which has no licence file of its own. Units are bounded by political borders or coastlines,
     so they record distributions but do not express natural geography (ADR-002).
   files:
     - name: level3.shp

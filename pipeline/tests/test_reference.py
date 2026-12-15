@@ -1,5 +1,7 @@
 """Stage 2 acceptance tests. Those using `ref_db` need `make reference` to have run."""
 
+from dataclasses import replace
+
 import geopandas as gpd
 import pytest
 from psycopg import errors, sql
@@ -7,7 +9,7 @@ from shapely.geometry import Point
 
 from flora_pipeline.db import migrate
 from flora_pipeline.ingest.download import load_manifest
-from flora_pipeline.ingest.reference import LAYERS, Layer, promote, to_wgs84
+from flora_pipeline.ingest.reference import LAYERS, Layer, promote, to_wgs84, upsert_source
 
 POINT = "ST_SetSRID(ST_MakePoint(%s, %s), 4326)"
 layers = pytest.mark.parametrize("layer", LAYERS, ids=lambda layer: layer.table)
@@ -195,3 +197,11 @@ def test_area_methods_agree_with_published_area(ref_db):
     ).fetchone()
     assert spheroid == pytest.approx(825_000, rel=0.005)
     assert equal_area == pytest.approx(spheroid, rel=0.001)
+
+
+def test_a_corrected_licence_reaches_the_database_without_a_reload(ref_db):
+    query = "SELECT id, license, loaded_at, retrieved_at FROM source WHERE key = 'wgsrpd_l3'"
+    before = ref_db.execute(query).fetchone()
+    corrected = replace(load_manifest()["wgsrpd_l3"], license="corrected")
+    upsert_source(ref_db, corrected, before[3], loaded=False)
+    assert ref_db.execute(query).fetchone() == (before[0], "corrected", *before[2:])

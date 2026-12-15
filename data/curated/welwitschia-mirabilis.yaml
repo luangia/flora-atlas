@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=species.schema.json
+names:
+  - {name: Welwitschia, kind: common, language: en, source: wan-2021}
+
+claims:
+  - topic: characteristics
+    statement: It has just two leaves, which keep growing for the whole life of the plant.
+    evidence: documented
+    verified_on: 2026-12-14
+    citations:
+      - {source: wan-2021, locator: Introduction}
+      - {source: wiland-szymanska-2023, locator: Introduction}
+
+  - topic: characteristics
+    statement: Each plant is either male or female.
+    evidence: documented
+    verified_on: 2026-12-14
+    citations: [{source: wiland-szymanska-2023, locator: Abstract and Introduction}]
+
+  - topic: characteristics
+    statement: >-
+      It is extremely long-lived, but sources disagree on the limit: one gives up to 2,000 years,
+      another several thousand.
+    evidence: uncertain
+    verified_on: 2026-12-14
+    citations:
+      - {source: wiland-szymanska-2023, locator: "Introduction: up to 2,000 years"}
+      - {source: wan-2021, locator: "Introduction: several thousand years"}

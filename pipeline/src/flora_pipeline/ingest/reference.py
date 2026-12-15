@@ -104,13 +104,17 @@ def stage(paths: list[Path], layer: Layer, engine: sqlalchemy.Engine) -> None:
     gdf.to_postgis(layer.table, engine, schema="staging", if_exists="replace", chunksize=100)
 
 
-def upsert_source(conn: psycopg.Connection, source: Source, retrieved_at: datetime) -> int:
+def upsert_source(
+    conn: psycopg.Connection, source: Source, retrieved_at: datetime, *, loaded: bool = True
+) -> int:
+    """Record a dataset's description. Use loaded=False when its data was left as it is."""
     row = asdict(source)
     row |= {
         "files": Jsonb(row["files"]),
         "retrieved_at": retrieved_at,
-        "loaded_at": datetime.now(UTC),
     }
+    if loaded:
+        row["loaded_at"] = datetime.now(UTC)
     return upsert(conn, "source", "key", row)
 
 
@@ -198,6 +202,8 @@ def main() -> None:
             source = manifest[layer.source_key]
             paths, retrieved_at = fetch_source(source)
             if already_loaded(conn, source) and not force:
+                # Licences and notes can be corrected without the files changing.
+                upsert_source(conn, source, retrieved_at, loaded=False)
                 print(f"{layer.table:<20} unchanged, skipped")
                 continue
             stage(paths, layer, engine)

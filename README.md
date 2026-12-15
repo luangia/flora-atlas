@@ -4,7 +4,7 @@ An interactive botanical atlas that connects plants to the natural world: where 
 
 > *Every plant has a place. Every plant has a story. Not every story is fully documented.*
 
-**Status:** Stage 4 of 12 in progress. The first three plants have names, identifiers and native ranges; researched profiles are next.
+**Status:** Stage 4 of 12 complete. The first three plants have names, identifiers, native ranges and a few sourced claims. Next: matching ranges to ecoregions.
 
 ## Architecture in one picture
 
@@ -53,6 +53,6 @@ Each plant is one line in `data/curated/plants.yaml`. It gets its own research f
 Every dataset's version, licence, citation and checksum is in [pipeline/sources.yaml](pipeline/sources.yaml). Raw datasets are never committed.
 
 - **Ecoregions:** RESOLVE Ecoregions 2017, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dinerstein et al. (2017), *BioScience* 67(6): 534–545.
-- **Plant distribution units:** WGSRPD, 2nd edition (TDWG). Brummitt (2001).
+- **Plant distribution units:** WGSRPD, 2nd edition (TDWG), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Brummitt (2001).
 - **Names and ranges:** World Checklist of Vascular Plants, version 16, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Govaerts, R. (ed.) (2026), Royal Botanic Gardens, Kew. <https://doi.org/10.34885/egs6-cp24>
 - **Basemap:** made with Natural Earth.

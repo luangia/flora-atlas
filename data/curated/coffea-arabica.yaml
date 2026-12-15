@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=species.schema.json
+names:
+  - {name: Arabica coffee, kind: common, language: en, source: salojarvi-2024}
+
+claims:
+  - topic: evolution
+    statement: >-
+      Arabica coffee arose when two other coffee species, Coffea canephora (robusta) and Coffea
+      eugenioides, hybridized. It carries the full chromosome sets of both.
+    evidence: documented
+    verified_on: 2026-12-14
+    citations: [{source: salojarvi-2024, locator: Abstract and Introduction}]
+
+  - topic: evolution
+    statement: That hybridization probably happened between 610,000 and 350,000 years ago.
+    value: {years_ago: [350000, 610000]}
+    evidence: inferred
+    method: Estimated from mutations and population models in sequenced genomes, not from fossils.
+    verified_on: 2026-12-14
+    citations: [{source: salojarvi-2024, locator: Abstract and Results}]
+
+  - topic: native_range
+    statement: >-
+      Coffee may also be native to Yemen. One genomic study describes a native population there,
+      but Kew's checklist does not list Yemen for this species.
+    evidence: uncertain
+    verified_on: 2026-12-14
+    citations: [{source: salojarvi-2024, locator: Results}]

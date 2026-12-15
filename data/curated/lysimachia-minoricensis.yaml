@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=species.schema.json
+names:
+  - {name: Loosestrife of Minorca, kind: common, language: en, source: iucn-mpsg-lysimachia}
+
+claims:
+  - topic: characteristics
+    statement: >-
+      An upright herb, 25–80 cm tall, with whitish veins that stand out against its green leaves.
+    value: {height_cm: [25, 80]}
+    evidence: documented
+    verified_on: 2026-12-14
+    citations:
+      - {source: galicia-herbada-red-book, locator: Identificación}
+      - {source: iucn-mpsg-lysimachia, locator: How to recognise it}
+
+  - topic: characteristics
+    statement: Its small flowers are greenish yellow with a reddish-violet throat.
+    evidence: documented
+    verified_on: 2026-12-14
+    citations:
+      - {source: galicia-herbada-red-book, locator: Identificación}
+      - {source: iucn-mpsg-lysimachia, locator: How to recognise it}
+
+  - topic: conservation
+    statement: >-
+      It is extinct in the wild. It survives in botanic gardens and seed banks, thanks to seeds
+      collected in 1926. As of 2017, no attempt to return it to Menorca had produced a
+      self-sustaining population.
+    evidence: documented
+    verified_on: 2026-12-14
+    citations:
+      - {source: iucn-mpsg-lysimachia, locator: Why is it threatened; What has been done}
+      - {source: galicia-herbada-red-book, locator: Distribución y hábitat}
